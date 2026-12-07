@@ -1,0 +1,49 @@
+#!name=BiliBili Enhance
+#!desc=去广告、去会员推广、去遥测、精简界面，播放请求自动要最高画质。JSON 与 gRPC 都改，不碰视频流。需在 Loon 的 MitM 页面开启「MitM over HTTP/2」与「QUIC 回退保护」，否则 B 站加载会明显变慢。
+#!category=BiliBili
+#!author=xzavier-amico
+#!homepage=https://github.com/lyc-000001/shadowrocket-lyc
+#!icon=https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/icon/bilibili.png
+#!tag=BiliBili
+
+[Argument]
+block_ads = switch,true,type=boolean,tag=去广告,desc=删除开屏、首页推荐、搜索、评论区、番剧页、直播推荐、番剧弹窗、详情页和暂停广告。
+hide_vip = switch,true,type=boolean,tag=去会员推广,desc=删除番剧页 payment 块、大会员广告素材和 VIP 卡片。
+clean_ui = switch,true,type=boolean,tag=精简界面,desc=删除底部「发布」+「会员购」、顶部「游戏中心」，以及「我的」页的「我的服务」分区。
+auto_quality = select,4k,8k,dolby,hdr,1080p60,1080p+,1080p,off,tag=默认最高画质,desc=按所选画质档位改写 playurl 请求的 qn / fourk / fnval，服务端按账号权限返回实际最高档；off 为保持客户端默认。
+web = switch,true,type=boolean,tag=支持网页版,desc=同时处理 B 站网页版的推荐、搜索、相关推荐、详情、评论、动态、番剧和直播接口。
+
+[Rule]
+# 遥测与广告
+DOMAIN,data.bilibili.com,REJECT
+DOMAIN,cm.bilibili.com,REJECT
+DOMAIN,adtrack.qianwen.com,REJECT
+DOMAIN,tkio-redirect.solar-engine.com,REJECT
+# 拦截视频 HTTPDNS 调度，避免绕过代理直连 IP
+DOMAIN,httpdns.bilivideo.com,REJECT
+# 拒绝 QUIC，强制回落 TCP。gRPC / playurl 走 HTTP/3 时脚本拿不到响应。
+AND, ((DOMAIN-SUFFIX, bilibili.com), (PROTOCOL, QUIC)), REJECT
+AND, ((DOMAIN-SUFFIX, biliapi.net), (PROTOCOL, QUIC)), REJECT
+AND, ((DOMAIN-SUFFIX, biliapi.com), (PROTOCOL, QUIC)), REJECT
+
+[Rewrite]
+# 点击埋点
+request if ${url} ~= /^https?:\/\/api\.bilibili\.com\/x\/report\/click\// then reject(404)
+# 删除开屏 / 首页推荐的条件缓存头，避免 304 复用旧广告配置或缓存跳过脚本
+request if ${url} ~= /^https?:\/\/(?:api|app)\.bili(?:bili\.com|api\.net)\/x\/v2\/(?:splash\/|feed\/index)/ then request.header.del("if-none-match")
+request if ${url} ~= /^https?:\/\/(?:api|app)\.bili(?:bili\.com|api\.net)\/x\/v2\/(?:splash\/|feed\/index)/ then request.header.del("if-modified-since")
+
+[Script]
+response if ${url} ~= /^https?:\/\/(?:(?:app|api)\.bili(?:bili\.com|api\.net)|api\.live\.bilibili\.com)\/(?:x\/v2\/(?:splash\/|feed\/index|search\/square|reply\/(?:wbi\/)?main|account\/mine)|x\/web-interface\/(?:view|archive\/related|wbi\/(?:index\/top\/feed\/rcmd|search\/(?:type|square)|view\/detail))|x\/polymer\/web-dynamic\/v1\/feed\/all|x\/vip\/ads\/materials|pgc\/view\/(?:v2\/app|web)\/season|pgc\/page\/|pgc\/activity\/deliver\/material\/receive|x\/resource\/show\/tab|xlive\/(?:app-interface\/v2\/(?:index\/feed|room\/recList)|(?:app|web)-room\/v1\/index\/getInfoByRoom|web-interface\/v1\/index\/getList))/ then script("https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/loon/bilibili/js/bilibili_clean.js?v=20261124-1", {${block_ads}, ${hide_vip}, ${clean_ui}, ${web}}) with requires_body=true, tag="BiliBili Enhance", timeout=20
+request if ${url} ~= /^https?:\/\/(?:api|app)\.bili(?:bili\.com|api\.net)\/(?:x|pgc)\/.*playurl/ then script("https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/loon/bilibili/js/bilibili_quality.js?v=20261124-1", {${auto_quality}, ${web}}) with tag="BiliBili Enhance", timeout=10
+# gRPC 的播放请求体里也有 qn，改完再放行。
+request if ${url} ~= /^https?:\/\/(?:app|grpc)\.bili(?:bili\.com|api\.net)\/bilibili\.(?:app\.playurl\.v1\.PlayURL|pgc\.gateway\.player\.v2\.PlayURL|app\.playerunite\.v1\.Player)\/(?:PlayView|PlayViewUnite)$/ then script("https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/loon/bilibili/js/bilibili_quality.js?v=20261124-1", {${auto_quality}, ${web}}) with requires_body=true, binary_body_mode=true, tag="BiliBili Enhance", timeout=10
+# 详情页 / 评论区 / 播放器 / 动态 / 搜索走 gRPC（protobuf over HTTP/2），需要二进制 body。
+response if ${url} ~= /^https?:\/\/(?:grpc\.biliapi\.net|grpc\.bilibili\.com|app\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(?:app\.(?:view\.v1\.View\/(?:View|RelatesFeed|PlayerRelates|ViewProgress|TFInfo)|viewunite\.v1\.View\/(?:View|AIRelateAsync|RelatesFeed|ViewProgress|PlayPause|ViewEndPage)|dynamic\.v2\.Dynamic\/(?:DynAll|DynVideo|DynAllPersonal|DynVideoPersonal))|main\.community\.reply\.v1\.Reply\/MainList|polymer\.app\.search\.v1\.Search\/SearchAll)$/ then script("https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/loon/bilibili/js/bilibili_grpc.js?v=20261124-1", {${block_ads}, ${hide_vip}}) with requires_body=true, binary_body_mode=true, tag="BiliBili Enhance gRPC", timeout=20
+
+[MitM]
+hostname = app.bilibili.com, api.bilibili.com, api.biliapi.net, api.live.bilibili.com, app.biliapi.net, grpc.biliapi.net, grpc.bilibili.com
+# B 站接口强制 HTTP/2。MITM 不按 HTTP/2 解密时，并发请求会被串行化处理，
+# 详情页 / 评论区 / 播放加载会明显变慢。h2 = true 是通用写法，部分 Loon 版本
+# 可能忽略，以 MitM 页面里的「MitM over HTTP/2」「QUIC 回退保护」开关为准。
+h2 = true

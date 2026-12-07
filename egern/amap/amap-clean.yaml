@@ -1,0 +1,111 @@
+#=======================================================================================
+# AMap Clean — Egern 模块
+#
+# 高德地图：去开屏、首页信息流、探索推荐、路线页、我的页面广告，拒绝广告素材与遥测域名。
+#
+# 两层：
+#   1) 域名层：广告素材 CDN、日志上传、阿里系曝光 / 点击上报，直接 REJECT；
+#   2) MITM 层：只返回广告的接口改成空响应；业务数据里夹着广告位的接口交给
+#      amap_clean.js 按 JSON 结构删。
+#
+# 不拦地图 / 定位 / 导航的业务网关（m5.amap.com、restapi.amap.com、
+# apilocate.amap.com 等），这些域名同时承载地图数据、定位和路线规划。
+#=======================================================================================
+
+name: "AMap Clean"
+description: "高德地图：去开屏、首页信息流、探索推荐、路线页、我的页面广告，拒绝广告素材与遥测域名。"
+author: "xzavier-amico"
+homepage: "https://github.com/lyc-000001/shadowrocket-lyc"
+icon: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/icon/amap.png"
+
+rules:
+  # ---------- 广告 ----------
+  # optimus-ads 是广告素材 CDN，首页左上角 GIF、运营图都从这里走。
+  - domain_suffix:
+      match: "optimus-ads.amap.com"
+      policy: REJECT
+
+  # ---------- 遥测 ----------
+  # logs / dualstack-logs：日志上传（含 IPv4 / IPv6 双栈入口）。
+  # adashx.ut：阿里妈妈系的曝光 / 点击 / 用户行为上报，高德复用同一套。
+  # awaken：H5 日志入口（/ws/h5_log），新版一次冷启动会上报几十条。
+  - domain_suffix:
+      match: "logs.amap.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "dualstack-logs.amap.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "adashx.ut.amap.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "h-adashx.ut.amap.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "v6-adashx.ut.amap.com"
+      policy: REJECT
+  - domain_suffix:
+      match: "awaken.amap.com"
+      policy: REJECT
+  # apiinit.amap.com 在公开广告列表里也有，但它是高德 SDK 的初始化域名，
+  # 其它接入高德地图 SDK 的 App 也会请求，拦了可能误伤，先不放进默认规则。
+  # 更激进的做法（可能影响首页配置 / 第三方 App）：
+  # - domain_suffix:
+  #     match: "amap-aos-info-nogw.amap.com"
+  #     policy: REJECT
+  # - domain_suffix:
+  #     match: "apiinit.amap.com"
+  #     policy: REJECT
+
+url_rewrites:
+  # 纯广告接口：直接失败 / 返回空，客户端拿不到素材就跳过。
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/asa\\/ads_attribution"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/aos\\/alimama\\/"
+    location: "http://reject-200/"
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/card-service-route-plan\\?"
+    location: "http://reject-dict/"
+  # 行为 / 日志上报。amapstream 的路径写成 //ws/...（双斜杠），会绕过按单斜杠写的
+  # 规则；这里用 \\/+ 兼容，upload 与 alc/collect 一起拦。
+  - match: "^https?:\\/\\/m5-x\\.amap\\.com\\/+ws\\/shield\\/(?:amapstream\\/upload|alc\\/collect)"
+    location: "http://reject-200/"
+  # 首页左上角 GIF 与广告图。
+  - match: "^https?:\\/\\/optimus-ads\\.amap\\.com\\/uploadimg\\/.+"
+    location: "http://reject-img/"
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/uploadimg\\/\\w+\\.gif"
+    location: "http://reject-img/"
+  # 打车订单页顶部 Tip 广告。若订单页出现异常，先删这一条。
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/boss\\/order_web\\/\\w{8}_information"
+    location: "http://reject-200/"
+  # 首页资产 / AI 快捷搜索：客户端拿不到就退回本地默认资源。
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/faas\\/amap-navigation\\/main-page-(?:assets|aiqs)"
+    location: "http://reject-dict/"
+  # 搜索页的营销运营位。
+  - match: "^https?:\\/\\/.*\\.amap\\.com\\/ws\\/shield\\/search_business\\/process\\/marketingOperationStructured"
+    location: "http://reject-dict/"
+
+header_rewrites:
+  # 避免 304 空响应让脚本拿不到 body，客户端继续用缓存里的旧广告配置。
+  - delete:
+      match: "^https?:\\/\\/.*\\.amap\\.com\\/(?:v1\\/ai_rec\\/home_explore|ws\\/valueadded\\/alimama\\/splash_screen|ws\\/faas\\/amap-navigation\\/(?:main-page|usr-profile-fc\\/homeV2)|ws\\/shield\\/dsp\\/profile\\/index\\/node|ws\\/shield\\/search\\/new_hotword|ws\\/promotion-web\\/resource|ws\\/msgbox\\/pull|ws\\/message\\/notice\\/list|ws\\/shield\\/frogserver\\/aocs|ws\\/boss\\/car\\/order\\/content_info|ws\\/amap\\/hitch\\/passenger\\/content_info|ws\\/shield\\/scene\\/recommend|ws\\/shield\\/search_business\\/process\\/middleLayer\\/sug|ws\\/c3frontend\\/af-search\\/search|ws\\/amc\\/server\\/conv\\/raise_list|ws\\/smartui\\/near_recommend|ws\\/opc\\/tools\\/list|ws\\/shield\\/search\\/nearbyrec_smart)"
+      name: "if-none-match"
+      type: "request"
+  - delete:
+      match: "^https?:\\/\\/.*\\.amap\\.com\\/(?:v1\\/ai_rec\\/home_explore|ws\\/valueadded\\/alimama\\/splash_screen|ws\\/faas\\/amap-navigation\\/(?:main-page|usr-profile-fc\\/homeV2)|ws\\/shield\\/dsp\\/profile\\/index\\/node|ws\\/shield\\/search\\/new_hotword|ws\\/promotion-web\\/resource|ws\\/msgbox\\/pull|ws\\/message\\/notice\\/list|ws\\/shield\\/frogserver\\/aocs|ws\\/boss\\/car\\/order\\/content_info|ws\\/amap\\/hitch\\/passenger\\/content_info|ws\\/shield\\/scene\\/recommend|ws\\/shield\\/search_business\\/process\\/middleLayer\\/sug|ws\\/c3frontend\\/af-search\\/search|ws\\/amc\\/server\\/conv\\/raise_list|ws\\/smartui\\/near_recommend|ws\\/opc\\/tools\\/list|ws\\/shield\\/search\\/nearbyrec_smart)"
+      name: "if-modified-since"
+      type: "request"
+
+scriptings:
+  # 业务数据里夹着广告位的接口，按 JSON 结构删除；结构对不上原样放行。
+  - http_response:
+      name: "amap.clean"
+      match: "^https?:\\/\\/.*\\.amap\\.com\\/(?:v1\\/ai_rec\\/home_explore|ws\\/valueadded\\/alimama\\/splash_screen|ws\\/faas\\/amap-navigation\\/(?:main-page|usr-profile-fc\\/homeV2)|ws\\/shield\\/dsp\\/profile\\/index\\/node|ws\\/shield\\/search\\/new_hotword|ws\\/promotion-web\\/resource|ws\\/msgbox\\/pull|ws\\/message\\/notice\\/list|ws\\/shield\\/frogserver\\/aocs|ws\\/boss\\/car\\/order\\/content_info|ws\\/amap\\/hitch\\/passenger\\/content_info|ws\\/shield\\/scene\\/recommend|ws\\/shield\\/search_business\\/process\\/middleLayer\\/sug|ws\\/c3frontend\\/af-search\\/search|ws\\/amc\\/server\\/conv\\/raise_list|ws\\/smartui\\/near_recommend|ws\\/opc\\/tools\\/list|ws\\/shield\\/search\\/nearbyrec_smart)"
+      script_url: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/egern/amap/js/amap_clean.js?v=20261113-10"
+      body_required: true
+      max_size: 8388608
+      timeout: 20
+
+mitm:
+  hostnames:
+    includes:
+      - "*.amap.com"

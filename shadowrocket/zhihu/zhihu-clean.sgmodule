@@ -1,0 +1,42 @@
+#!name=Zhihu Clean
+#!desc=知乎去开屏、首页推荐流广告与盐选推广、文章/回答底部推文全清（只留点赞/评论栏）及各类漂浮广告（阻断硬编码 IP / HTTPDNS 绕过）。
+#!author=xzavier-amico
+#!icon=https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/icon/zhihu.png
+#!arguments=去广告:true, 极简文章底部与去盐选:true
+#!arguments-desc=去广告：过滤知乎开屏、首页推荐流伪装广告、漂浮广告、热榜合作推广、回答夹层 ad_info 与评论区插件广告。\n极简文章底部与去盐选：清空文章/回答底部的推荐推文与相关阅读（只留点赞/评论等操作栏），并过滤推荐流里的盐选故事、训练营、直播与带货卡。
+
+[Rule]
+AND,((DOMAIN-SUFFIX,zhihu.com),(PROTOCOL,QUIC)),REJECT
+IP-CIDR,118.89.204.198/32,REJECT,no-resolve
+IP-CIDR,103.41.167.237/32,REJECT,no-resolve
+IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve
+DOMAIN,appcloud.zhihu.com,REJECT
+DOMAIN,appcloud2.in.zhihu.com,REJECT
+DOMAIN,crash2.zhihu.com,REJECT
+DOMAIN,mqtt.zhihu.com,REJECT
+DOMAIN,sugar.zhihu.com,REJECT
+DOMAIN,zxid-m.mobileservice.cn,REJECT
+
+[URL Rewrite]
+^https?:\/\/api\.zhihu\.com\/commercial_api\/(?:launch_v\d+|real_time_launch_v\d+|app_float_layer|ad_float_layer|float\w*|banners_v\d+\/app_topstory_banner|banners|egg_payload|(?:answer|article)\/\d+\/bottom-v\d+) reject-dict
+^https?:\/\/api\.zhihu\.com\/(?:ad(?:-style-service\/|s\/|vert\/|_)|fringe\/|content-distribution-core\/(?:bubble|float|pendant|popup|banner)\/|root\/window|moments\/lastread|drama\/(?:hot-drama-list|living-info)|bazaar\/float_window|market\/(?:popovers_v\d+|float\w*)|me\/guides|distribute\/rhea\/) reject-dict
+^https?:\/\/api\.zhihu\.com\/ab\/api\/v\d+\/products\/zhihu\/platforms\/ios\/config reject
+^https?:\/\/api\.zhihu\.com\/(?:api\/v\d+\/)?(?:PresetWords|search\/(?:preset_words|hot_search)|feed\/render\/revisit\/current_reading) reject-dict
+^https?:\/\/api\.zhihu\.com\/(?:comment_v\d+\/(?:articles|answers)\/\d+\/list-headers|prague\/related_suggestion_native\/feed|v\d+(?:\.\d+)?\/topics\/(?:answer|article)\/\d+\/relation|\w+\/\d+\/comments\/featured-comment-ad|appview\/api\/v\d+\/(?:answers|articles)\/\d+\/recommendations?) reject-dict
+^https?:\/\/(?:api|www)\.zhihu\.com\/(?:api\/v\d+\/|v\d+\/)?(?:answers|articles|questions)\/\d+\/(?:recommendations?|related-readings) reject-dict
+^https?:\/\/api\.zhihu\.com\/unlimited\/go\/my_card reject
+^https?:\/\/appcloud2\.zhihu\.com\/v\d+\/resource\?group_name=mp reject-dict
+^https?:\/\/www\.zhihu\.com\/(?:api\/v\d+\/(?:search\/related_queries\/(?:answer|article)\/\d+|hot_recommendation|mcn\/v\d+\/linkcards)|commercial_api\/banners_v\d+\/mobile_banner|appview\/v\d+\/zhmore) reject-dict
+^https?:\/\/zhuanlan\.zhihu\.com\/api\/articles\/\d+\/recommendation reject
+^https?:\/\/zhstatic\.zhihu\.com\/brand-ad reject
+
+[Header Rewrite]
+http-request ^https?:\/\/(?:appcloud2|m-cloud|api|page-info)\.zhihu\.com\/(?:v\d+\/config|api\/cloud\/config\/all|(?:answers|articles)\/v\d+\/|next-(?:bff|data|render)) header-del if-none-match
+http-request ^https?:\/\/(?:appcloud2|m-cloud|api|page-info)\.zhihu\.com\/(?:v\d+\/config|api\/cloud\/config\/all|(?:answers|articles)\/v\d+\/|next-(?:bff|data|render)) header-del if-modified-since
+
+[Script]
+zhihu.clean = type=http-response,pattern=^https?:\/\/(?:api|www|m|page-info|appcloud2|m-cloud)\.zhihu\.com\/(?:v\d+\/config|api\/cloud\/config\/all|commercial_api\/(?:app|ad)_float_layer|(?:v\d+\/|feed\/)?(?:preload-)?topstory\/(?:recommend[\w-]*|hot-lists|feed)|preload-topstory|moments(?:_v\d+)?|feed\/render\/tab\/config|root\/tab|bazaar\/vip_tab\/header|(?:api\/v\d+\/|v\d+\/)?(?:questions\/\d+(?:\/(?:answers|feeds))?|answers|articles|comment(?:_v\d+|s)|search)|next-(?:bff|data|render))(?:[/?]|$),requires-body=1,max-size=4194304,timeout=12,script-path=https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/zhihu/js/zhihu_clean.js?v=20261124-2,argument="{"block_ads":{{{去广告}}},"clean_ui":{{{极简文章底部与去盐选}}}}"
+
+[MITM]
+hostname = %APPEND% api.zhihu.com, www.zhihu.com, m.zhihu.com, page-info.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, zhstatic.zhihu.com
+h2 = true

@@ -1,0 +1,23 @@
+#!name=Tubi Clean
+#!desc=去广告：清空内容元数据里的 cue_points，广告接口返回空广告列表 / 空 VAST。字幕翻译：在内容元数据里加一条中文 SRT 轨并翻译，默认英文原句 + 中文双语显示。不改动视频流，不触发 Tubi 的广告拦截检测。
+#!author=xzavier-amico
+#!icon=https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/icon/tubi.png
+#!arguments=去除广告:true, 字幕翻译:zh-Hans, 双语字幕:true, 翻译密钥:none, 翻译接口:auto, 支持网页版:true
+#!arguments-desc=去除广告：关闭后 cue_points、ads 列表与 VAST / VMAP 都不再改写。\n字幕翻译：zh-Hans / zh-Hant / off。\n双语字幕：中文轨保留英文原句并在下方显示中文翻译；关闭后只显示中文。\n翻译密钥：DeepL Auth Key 或 Google Cloud Translation API Key（AIza 开头）；保持 none 表示使用免费的 Edge 接口。\n翻译接口：auto / edge / deepl / google。auto 有密钥时优先 DeepL / Google Cloud，无密钥或密钥接口失败时回退到 Edge。\n支持网页版：同时处理网页版 tubitv.com/oz/ 的内容元数据（cue_points 与中文轨）；关闭后只改 App。
+
+# Tubi 只在美国可用。模块不再自带 [Rule] 段：请在主配置里把
+# tubitv.com / tubi.com / tubi.tv / tubi.video / tubi.io / adrise.tv
+# 指向你自己的美国策略组，避免被「国内直连」规则带走、MITM 看不到流量。
+
+[Script]
+# 前半段：广告侧主机；后半段：内容元数据 / API（cue_points 从这里来）。
+tubi.clean = type=http-response,pattern=^https?:\/\/(?:(?:[a-z0-9-]+\.)*(?:ads|rainmaker)[a-z0-9.-]*\.(?:tubi\.io|tubitv\.com|tubi\.video|adrise\.tv)\/|(?:[a-z0-9-]+\.)*(?:tubitv\.com|tubi\.io)\/(?:oz|api)\/),requires-body=1,max-size=4194304,timeout=10,script-path=https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/tubi/js/tubi_adfree.js?v=20261114-1,argument="{"block_ads":{{{去除广告}}},"caption_lang":"{{{字幕翻译}}}","bilingual":{{{双语字幕}}},"translate_key":"{{{翻译密钥}}}","translate_provider":"{{{翻译接口}}}","web":{{{支持网页版}}}}"
+
+# 带 tlang 标记的字幕轨：把 SRT 文本送去翻译，时间轴 / 序号保持原样。
+tubi.caption = type=http-response,pattern=^https?:\/\/(?:[a-z0-9-]+\.)*(?:adrise\.tv|tubitv\.com|tubi\.io)\/.*\.srt(?:\?.*)?$,requires-body=1,max-size=2097152,timeout=25,script-path=https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/tubi/js/tubi_caption.js,argument="{"block_ads":{{{去除广告}}},"caption_lang":"{{{字幕翻译}}}","bilingual":{{{双语字幕}}},"translate_key":"{{{翻译密钥}}}","translate_provider":"{{{翻译接口}}}"}"
+
+[MITM]
+# 通配，别只列已知的五个主机：广告请求换个子域就会从 MITM 里漏掉，
+# 表现就是「前面能去广告，播到一半的 mid-roll 又出来了」。
+hostname = %APPEND% tubitv.com, *.tubitv.com, tubi.io, *.tubi.io, *.adrise.tv
+h2 = true
