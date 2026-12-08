@@ -4,7 +4,7 @@
 #!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png
 # 域名 REJECT 规则已拆到 adblock.list，避免模块过大。
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/adblock/adblock.list,REJECT
+RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/adblock/adblock.list?v=20261208-1,REJECT
 
 [URL Rewrite]
 (?i)\b\.ott\.cibntv\.net\/[\w\/-]+?\.mp4\?sid= reject

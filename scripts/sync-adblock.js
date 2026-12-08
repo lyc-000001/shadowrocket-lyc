@@ -116,6 +116,11 @@ const NON_AD_DNS = new Set([
   "httpsdns.baidu.com",
 ]);
 
+function isAppleService(value) {
+  const v = value.toLowerCase();
+  return v.endsWith(".apple.com") || v.endsWith(".mzstatic.com");
+}
+
 function isNonAdDns(value) {
   const v = value.toLowerCase();
   return v.includes("httpdns") || NON_AD_DNS.has(v);
@@ -246,7 +251,7 @@ function normalize(entries, suffix, exact) {
   for (const item of entries) {
     if (EXCLUDE.has(item.value)) continue;
     if (isTncCdn(item.value)) continue;
-    if (isNonAdDns(item.value)) continue;
+    if (isNonAdDns(item.value) || isAppleService(item.value)) continue;
     if (coveredBy(item.value, suffix, exact)) continue;
     const key = item.type + "|" + item.value;
     if (seen.has(key)) continue;

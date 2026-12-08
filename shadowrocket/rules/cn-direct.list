@@ -2,6 +2,23 @@
 # REPO: https://github.com/lyc-000001/shadowrocket-lyc
 # DESC: 精简高频国内域名与大厂 CDN 直连规则（去重优化，防止 iOS 50MB 内存溢出及 jsDelivr 403）
 
+DOMAIN-SUFFIX,apps.apple.com
+DOMAIN-SUFFIX,mzstatic.com
+DOMAIN-SUFFIX,cdn-apple.com
+DOMAIN-SUFFIX,aaplimg.com
+DOMAIN-SUFFIX,itunes-apple.com.akadns.net
+DOMAIN,itunes.apple.com
+DOMAIN,search.itunes.apple.com
+DOMAIN,init.itunes.apple.com
+DOMAIN,bag.itunes.apple.com
+DOMAIN,sf-api-token-service.itunes.apple.com
+DOMAIN,client-api.itunes.apple.com
+DOMAIN,buy.itunes.apple.com
+DOMAIN,p25-buy.itunes.apple.com
+DOMAIN,xp.apple.com
+DOMAIN,ppq.apple.com
+DOMAIN,iadsdk.apple.com
+DOMAIN,api-adservices.apple.com
 DOMAIN-SUFFIX,00cdn.com
 DOMAIN-SUFFIX,10010.com
 DOMAIN-SUFFIX,115.com

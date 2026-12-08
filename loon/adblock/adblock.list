@@ -623,7 +623,6 @@ DOMAIN,advert-media-api.wildberries.ru
 DOMAIN-SUFFIX,advertisercommunity.com
 DOMAIN-SUFFIX,advertiserscommunity.com
 DOMAIN-SUFFIX,advertising.adobe.com
-DOMAIN-SUFFIX,advertising.apple.com
 DOMAIN-SUFFIX,advertserve.com
 DOMAIN-SUFFIX,advice-ads.s3.amazonaws.com
 DOMAIN-SUFFIX,adview.cn
@@ -702,7 +701,6 @@ DOMAIN-SUFFIX,api-access.pangolin-sdk-toutiao4.com
 DOMAIN-SUFFIX,api-ad-data.kajicam.com
 DOMAIN-SUFFIX,api-ad-product.huxiu.com
 DOMAIN-SUFFIX,api-ad.kajicam.com
-DOMAIN-SUFFIX,api-adservices.apple.com
 DOMAIN,api-eu.carrotquest.app
 DOMAIN,api-eu.carrotquest.io
 DOMAIN-SUFFIX,api-gd.hiaiabc.com
@@ -768,7 +766,6 @@ DOMAIN-SUFFIX,bianxian.com
 DOMAIN-SUFFIX,bingads.com
 DOMAIN,bloodhound.spotify.com
 DOMAIN-SUFFIX,bluekai.com
-DOMAIN-SUFFIX,books-analytics-events.apple.com
 DOMAIN-SUFFIX,boost-cmp.hismarttv.com
 DOMAIN-SUFFIX,bootpreload.uve.weibo.com
 DOMAIN-SUFFIX,brandadsstatic.vivo.com.cn
@@ -1013,16 +1010,12 @@ DOMAIN-SUFFIX,hyt.comp.360os.com
 DOMAIN-SUFFIX,i-mobile.co.jp
 DOMAIN-SUFFIX,i.snssdk.com
 DOMAIN-SUFFIX,iabchina.cn
-DOMAIN-SUFFIX,iad.apple.com
 DOMAIN-SUFFIX,iad.g.163.com
-DOMAIN-SUFFIX,iadcontent.apple.com
 DOMAIN-SUFFIX,iadctest.qwapi.com
 DOMAIN-SUFFIX,iadmat.nosdn.127.net
 DOMAIN-SUFFIX,iadmatapk.nosdn.127.net
-DOMAIN-SUFFIX,iadmoo.apple.com
 DOMAIN-SUFFIX,iadmusicmat.music.126.net
 DOMAIN-SUFFIX,iadmusicmatvideo.music.126.net
-DOMAIN-SUFFIX,iadsdk.apple.com
 DOMAIN-SUFFIX,ifacelog.iqiyi.com
 DOMAIN-SUFFIX,ifs.tanx.com
 DOMAIN-SUFFIX,im-apps.net
@@ -1183,7 +1176,6 @@ DOMAIN,metrics.21-school.ru
 DOMAIN-SUFFIX,metrics.data.hicloud.com
 DOMAIN-SUFFIX,metrics.duolingo.com
 DOMAIN-SUFFIX,metrics.icloud.com
-DOMAIN-SUFFIX,metrics.mzstatic.com
 DOMAIN-SUFFIX,metrics.viqeo.tv
 DOMAIN-SUFFIX,metrics2.data.hicloud.com
 DOMAIN,metrika.kontur.ru
@@ -1247,7 +1239,6 @@ DOMAIN-SUFFIX,new-aaid.umeng.com.gds.alibabadns.com
 DOMAIN,new-adv.ozon.ru
 DOMAIN-SUFFIX,newvoice.chiq5.smart-tv.cn
 DOMAIN-SUFFIX,nmetrics.samsung.com
-DOMAIN-SUFFIX,notes-analytics-events.apple.com
 DOMAIN-SUFFIX,notify.sec.miui.com
 DOMAIN-SUFFIX,ns1p.net
 DOMAIN-SUFFIX,nsclick.baidu.com
@@ -1428,7 +1419,6 @@ DOMAIN-SUFFIX,search.ixigua.com
 DOMAIN-SUFFIX,search3-search.ixigua.com
 DOMAIN-SUFFIX,search5-search-hl.ixigua.com
 DOMAIN-SUFFIX,search5-search.ixigua.com
-DOMAIN-SUFFIX,securemetrics.apple.com
 DOMAIN-SUFFIX,segmenthub.com
 DOMAIN-SUFFIX,segmentify.com
 DOMAIN-SUFFIX,sensors-log.dongqiudi.com
@@ -1637,7 +1627,6 @@ DOMAIN-SUFFIX,watson.microsoft.com
 DOMAIN-SUFFIX,watson.telemetry.microsoft.com
 DOMAIN-SUFFIX,wbclick.mobile.sina.cn
 DOMAIN-SUFFIX,wcp.taobao.com
-DOMAIN-SUFFIX,weather-analytics-events.apple.com
 DOMAIN-SUFFIX,weather-community-drcn.weather.dbankcloud.cn
 DOMAIN-SUFFIX,webstat.qiumibao.com
 DOMAIN-SUFFIX,webvisor.com
