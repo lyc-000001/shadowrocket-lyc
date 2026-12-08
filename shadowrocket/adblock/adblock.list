@@ -673,6 +673,7 @@ DOMAIN,analytics.wildberries.ru
 DOMAIN-SUFFIX,analytics.woozooo.com
 DOMAIN-SUFFIX,analyticsengine.s3.amazonaws.com
 DOMAIN-SUFFIX,analyze.lemurbrowser.com
+DOMAIN-SUFFIX,android.bugly.qq.com
 DOMAIN-SUFFIX,andrqd.play.aiseet.atianqi.com
 DOMAIN-SUFFIX,ap.dongdianqiu.com
 DOMAIN-SUFFIX,ap.dongqiudi.com
@@ -1035,6 +1036,7 @@ DOMAIN-SUFFIX,inner-active.mobi
 DOMAIN-SUFFIX,inner-hw.huazirc.com
 DOMAIN-SUFFIX,innovid.com
 DOMAIN-SUFFIX,insights-collector.gog.com
+DOMAIN-SUFFIX,ios.bugly.qq.com
 DOMAIN-SUFFIX,iot-eu-logser.realme.com
 DOMAIN-SUFFIX,iot-logser.realme.com
 DOMAIN-SUFFIX,ipinyou.com
@@ -1098,6 +1100,7 @@ DOMAIN-SUFFIX,log-sdk.gifshow.com
 DOMAIN-SUFFIX,log-sdk.ksapisrv.com
 DOMAIN-SUFFIX,log-upload-os.hoyoverse.com
 DOMAIN-SUFFIX,log-upload.mihoyo.com
+DOMAIN-SUFFIX,log-verify.dutils.com
 DOMAIN-SUFFIX,log-verify.hiaiabc.com
 DOMAIN-SUFFIX,log.ad.xiaomi.com
 DOMAIN-SUFFIX,log.aispeech.com
@@ -1237,7 +1240,12 @@ DOMAIN-SUFFIX,ns1p.net
 DOMAIN-SUFFIX,nsclick.baidu.com
 DOMAIN-SUFFIX,nsclickvideo.baidu.com
 DOMAIN-SUFFIX,o-sdk.mediation.unity3d.com
+DOMAIN,o207216.ingest.sentry.io
+DOMAIN,o207216.ingest.us.sentry.io
 DOMAIN-SUFFIX,o2o.api.xiaomi.com
+DOMAIN,o33249.ingest.sentry.io
+DOMAIN,o33249.ingest.us.sentry.io
+DOMAIN,o4504926511693824.ingest.sentry.io
 DOMAIN-SUFFIX,obs.mts.ru
 DOMAIN-SUFFIX,offerwall.yandex.net
 DOMAIN-SUFFIX,ogads-pa.clients6.google.com
