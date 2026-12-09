@@ -35,6 +35,23 @@ const END = "# <<< sync-adblock:end";
 
 // 上游列表里混有推送 / 深链 / 应用配置类域名，拦了会掉通知或影响启动，直接排除。
 const EXCLUDE = new Set([
+  "gia.jd.com",
+  "mapi.m.jd.com",
+  "img2.360buyimg.com",
+  "chat1.jd.com",
+  "kepler.jd.com",
+  "keplerapi.jd.com",
+  "orbit.jd.com",
+  "uranus.jd.com",
+  "janapi.jd.com",
+  "knicks.jd.com",
+  "fourier.taobao.com",
+  "audid-api.taobao.com",
+  "wcp.taobao.com",
+  "hybrid.miniapp.taobao.com",
+  "nbsdk-baichuan.taobao.com",
+  "tce.alicdn.com",
+  "hudong.alicdn.com",
 "onesignal.com",
   "getui.cn",
   "getui.com",
@@ -118,7 +135,7 @@ const NON_AD_DNS = new Set([
 
 function isAppleService(value) {
   const v = value.toLowerCase();
-  return v.endsWith(".apple.com") || v.endsWith(".mzstatic.com");
+  return v.endsWith(".apple.com") || v.endsWith(".mzstatic.com") || v.endsWith(".360buyimg.com");
 }
 
 function isNonAdDns(value) {

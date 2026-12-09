@@ -4,7 +4,7 @@
 #!icon=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Reject.png
 # 域名 REJECT 规则已拆到 adblock.list，避免模块过大。
 [Rule]
-RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/adblock/adblock.list?v=20261208-1,REJECT
+RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/adblock/adblock.list?v=20261209-1,REJECT
 
 [URL Rewrite]
 (?i)\b\.ott\.cibntv\.net\/[\w\/-]+?\.mp4\?sid= reject
@@ -44,7 +44,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https:\/\/app\.homeinns\.com\/api\/v6\/indexs reject-dict
 ^https:\/\/cdke\.youdao\.com\/course3\/recommend\/dict\/startup reject-200
 ^https:\/\/cn-app\.narwaltech\.com\/(operate\/(cactivity\/listByResourceIds|appPosition\/listSplash)|app-user-device-server\/v\d\/user-device\/getTips) reject-200
-^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v1\/core reject-dict
 ^https:\/\/customer-app\.sto\.cn\/api\/app\/banner\/banner reject-dict
 ^https:\/\/dsp\.fcbox\.com reject-dict
 ^https:\/\/dynamicad\.kfc\.com\.cn\/api reject-dict
@@ -56,14 +55,9 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https:\/\/hdgateway\.zto\.com\/listJumperShow reject-dict
 ^https:\/\/hdgateway\.zto\.com\/track reject-dict
 ^https:\/\/hkj178.com/wp-json/mp/v2/advert/wechat reject-200
-^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=cms\.htw\.delivery reject-dict
-^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.combineHomepageInfo reject-dict
-^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.mallRecommend reject-dict
 ^https:\/\/hwimg\.beingfine\.cn\/card reject-dict
 ^https:\/\/images\.qmai\.cn\/s214925\/2023 reject-dict
 ^https:\/\/learnywhere\.cn\/api\/activity\/23\/423dsj\/inapp\/bb\/promote reject-dict
-^https:\/\/m\.ctrip\.com\/restapi\/soa2\/12673\/queryWeChatHotEvent reject-dict
-^https:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/tripAds reject-dict
 ^https:\/\/member\.lxjchina\.com\.cn\/mini-server\/home\/page\/banner reject-dict
 ^https:\/\/minicap\.caocaokeji\.cn\/advert-bss\/pullAdvert reject-dict
 ^https:\/\/miniprogram\.ishansong\.com\/cms\/faq\/query reject-dict
@@ -79,7 +73,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https:\/\/qapi\.huolala\.cn\/home_new_user reject-dict
 ^https:\/\/res\.hongyibo\.com\.cn\/os\/gs\/resapi\/activity reject-dict
 ^https:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/custom_v2\/wxapp reject-dict
-^https:\/\/router-app-api\.jdcloud\.com\/v\d\/board\/routerAppSplash reject-200
 ^https:\/\/s\.jiediankeji\.com\/adv reject-dict
 ^https:\/\/sdkapp\.uve\.weibo\.com\/.+&sub_ad_type=splash reject
 ^https:\/\/smarket\.dian\.so reject-dict
@@ -123,7 +116,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/(api|api-bk\d+)\.tv\.sohu\.com\/agg\/api\/app\/config\/bootstrap reject
 ^https?:\/\/(api|b)\.zhuishushenqi\.com\/advert reject
 ^https?:\/\/(api|promo)\.xueqiu\.com\/promotion\/(display_cache|display_ad|feed_display|search_ad) reject
-^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\/ reject
 ^https?:\/\/(commontgw|comapi)\.reader\.qq\.com\/(common\/adV|com-ad\/config) reject-200
 ^https?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native reject
 ^https?:\/\/(mobile|shop)\.laichon\.com\/api\/(v1\/goods\/goodsList|exposureAdvStatistics|getWebAdvList) reject-dict
@@ -146,18 +138,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/a\.qiumibao\.com\/activities\/config\.php reject
 ^https?:\/\/a\.qiumibao\.com\/ios\/config\/\?version_code= reject
 ^https?:\/\/access\.mypikpak\.com\/access_controller\/v1\/area_accessible reject-200
-^https?:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage reject-200
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv reject
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.mos\.app\.homepage\.launch reject-200
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise reject-200
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.damai\.mec\.popup\.get reject-200
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash reject
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise\/ reject
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.allresource reject-200
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.o2o\.ad\.gateway\.get\/ reject
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.taobao\.idle\.home\.welcome\/ reject
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources\/ reject
-^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.wdk\.render\.querysinglepage reject-200
 ^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api\/show\.do reject
 ^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api\/v2\/show reject
 ^https?:\/\/ad\.cj\.sina\.cn\/(osa\/adpreload|fax\/impress) reject-200
@@ -165,7 +145,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/ad\.mcloud\.139\.com\/advertapi reject-200
 ^https?:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/adv-filter\/AdInfoFilter\/getAdInfos$ reject-200
 ^https?:\/\/adapi\.izuiyou\.com\/ reject-200
-^https?:\/\/adm\.10jqka\.com\.cn\/interface\/ad\/recommend reject
 ^https?:\/\/adpai\.thepaper\.cn\/.+?&ad= reject
 ^https?:\/\/adproxy\.autohome\.com\.cn\/AdvertiseService\/ reject
 ^https?:\/\/ads-img-al\.xhscdn\.com\/hera\/ reject
@@ -210,7 +189,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/api\.dnurse\.com\/api\/boot\/get-latest-items reject-200
 ^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* reject-dict
 ^https?:\/\/api\.douban\.com\/v2\/app_ads\/splash reject
-^https?:\/\/api\.futunn\.com\/v\d\/ad\/ reject
 ^https?:\/\/api\.gameplus\.qq\.com\/community\.OnloadSrv\/GetPreloadScreenInfo reject-200
 ^https?:\/\/api\.gamer\.com\.tw\/mobile_app\/anime\/v\d\/anime_get_question\.php reject-dict
 ^https?:\/\/api\.gaoqingdianshi\.com\/api\/v\d\/ad\/ reject
@@ -235,20 +213,16 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/api\.kmovie\.gifshow\.com\/rest\/n\/kmovie\/app\/(resource|banner) reject-200
 ^https?:\/\/api\.kurobbs\.com\/config\/getOpenScreen reject-200
 ^https?:\/\/api\.laifeng\.com\/v\d\/start\/ads reject
-^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=home_launchConfig reject
-^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start reject
 ^https?:\/\/api\.m\.mi\.com\/v\d\/app\/start reject
 ^https?:\/\/api\.mcd\.cn\/bff\/portal\/(richpop|home\/splash) reject
 ^https?:\/\/api\.medlive\.cn\/promotion-api/adlist reject-200
 ^https?:\/\/api\.merach\.com\/app\/AppAdvertisingController\/getAdvert reject-200
 ^https?:\/\/api\.mgzf\.com\/renter-operation\/home\/startHomePage reject
-^https?:\/\/api\.moomoo\.com(\/v\d)?\/ad reject-200
 ^https?:\/\/api\.psy-1\.com\/cosleep\/startup reject
 ^https?:\/\/api\.qbb6\.com\/ad\/ reject
 ^https?:\/\/api\.qd-metro\.com\/ngstatic\/appScreenAds reject-200
 ^https?:\/\/api\.qiuduoduo\.cn\/guideimage reject
 ^https?:\/\/api\.rr\.tv\/ad\/ reject
-^https?:\/\/api\.smart\.jd\.com\/c\/service\/getLoadingLinks reject-200
 ^https?:\/\/api\.taou\.com\/sdk\/global\/splash_ad reject
 ^https?:\/\/api\.tipsoon\.com\/api\/v\d\/top\/ad reject-200
 ^https?:\/\/api\.touker\.com\/v2\/IAdvertisementAPI\.queryStartAdvertisement reject
@@ -275,7 +249,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/api\.zhuishushenqi\.com\/splashes\/ios reject
 ^https?:\/\/api\.zhuishushenqi\.com\/user\/bookshelf-updated reject
 ^https?:\/\/api\d?\.musical\.ly\/api\/ad\/ reject-img
-^https?:\/\/api\d\.futunn\.com\/ad\/ reject
 ^https?:\/\/apis\.lifeweek\.com\.cn\/api\/baseConfig\/getIosNewConfig reject
 ^https?:\/\/app-api\.medsci\.cn\/app-advertisement-space\/showAdList reject-200
 ^https?:\/\/app-api\.niu\.com\/v\d\/advertisement\/ reject
@@ -289,14 +262,11 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/app\.58\.com\/api\/home\/invite\/popupAdv reject
 ^https?:\/\/app\.58\.com\/api\/log\/ reject
 ^https?:\/\/app\.api\.d3yuiw4\.com\/api\/app\/ad reject
-^https?:\/\/app\.api\.ke\.com\/config\/config\/bootpage reject
 ^https?:\/\/app\.api\.qjjfin\.com\/publicize\/allList reject-200
 ^https?:\/\/app\.api\.versa-ai\.com\/launch\/ads\? reject
 ^https?:\/\/app\.badmintoncn\.com\/mag\/operative\/v\d\/ad\/ reject
 ^https?:\/\/app\.c\.nf\.migu\.cn\/.*column\/start(-)?up-pic reject-200
 ^https?:\/\/app\.ddpai\.com\/d\/api\/v\d\/config\/get\/bootscreen reject
-^https?:\/\/app\.dewu\.com\/api\/v\d\/app\/advertisement\/ reject
-^https?:\/\/app\.duxiaoman\.com\/walletapp\/misc\/app_startup reject-200
 ^https?:\/\/app\.flymodem\.com\.cn\/Appapi\/Public\/welecome reject-200
 ^https?:\/\/app\.hbooker\.com\/setting\/get_startpage_url_list reject-200
 ^https?:\/\/app\.homeinns\.com\/api\/landing reject-200
@@ -304,17 +274,14 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/app\.jiantou8\.com\/Home\/APP\/allAd reject-200
 ^https?:\/\/app\.mixcapp\.com\/mixc\/api\/v\d\/ad reject
 ^https?:\/\/app\.peopleapp\.com\/Api\/\d+/HomeApi\/(adv|getAdvertImage) reject-dict
-^https?:\/\/app\.poizon\.com\/api\/v\d\/app\/advertisement\/ reject
 ^https?:\/\/app\.variflight\.com\/ad\/ reject
 ^https?:\/\/app\.variflight\.com\/v\d\/advert\/ reject
 ^https?:\/\/app\.yinlun\.cc\/xgapp\.php\/v\d\/advert\?position=[^2]+ reject
 ^https?:\/\/app\.yinlun\.cc\/xgapp\.php\/v\d\/top_notice\? reject
 ^https?:\/\/app\.yinxiang\.com\/ads\/ reject
 ^https?:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo$ reject-dict
-^https?:\/\/appactive\.1234567\.com\.cn\/AppoperationApi\/OperationService\/GetAppStartImg reject-dict
 ^https?:\/\/appapi\.huazhu\.com:\d{4}\/client\/app\/getAppStartPage\/ reject
 ^https?:\/\/appconf\.mail\.163\.com\/mmad\/ reject
-^https?:\/\/apps\.api\.ke\.com\/config\/config\/(bootpage|getactivityconfig) reject-200
 ^https?:\/\/appwk\.baidu\.com\/xpage\/interface\/wknaad reject
 ^https?:\/\/atrace\.chelaile\.net\.cn\/adpub\/ reject
 ^https?:\/\/atrace\.chelaile\.net\.cn\/exhibit\?&adv_image reject
@@ -336,8 +303,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/capis-slb\.didapinche\.com\/ad\/ reject
 ^https?:\/\/carapp\.gtmc\.com\.cn\/api\/appgtmc\/homePage\/HomePageAction\/queryHomePageImg\.json reject-200
 ^https?:\/\/careapi\.oclean\.com\/mall\/v\d\/Temporary\/SafetyGetStartAdvert reject-200
-^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/ reject-dict
-^https?:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/appVersion\/detectionUpgrade reject-dict
 ^https?:\/\/cdn-evone-ceph\.echargenet\.com\/gw-emas-cdn reject-200
 ^https?:\/\/cdn-evone-ceph\.echargenet\.com\/gw-emas-cdn\/63c4e3b558bb610008969f89 reject-200
 ^https?:\/\/cdn\.\w{3}\.chelaileapp\.cn\/(api\/)?adpub reject-dict
@@ -351,16 +316,12 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/client-api-v\d\.oray\.com\/materials\/SLCC_IOS_[A-Z]+_ADV reject
 ^https?:\/\/client-api\.oray\.com\/materials\/SLCC_IOS_STARTUP\?lang=zh-Hans-CN reject-200
 ^https?:\/\/client\.mail\.163\.com\/apptrack\/confinfo\/searchMultiAds reject
-^https?:\/\/client\.qunar\.com\/pitcher-proxy\?qrt=p_splashAd reject
-^https?:\/\/client\.tujia\.com\/bnbapp-node\/app\/portal\/getStartPictureAdvertising reject-200
 ^https?:\/\/cmsapi\.wifi8\.com\/v\d\/(emptyAd|adNew)\/ reject
 ^https?:\/\/cmt\.comp\.360os\.com\/adv reject-200
-^https?:\/\/cn-acs\.m\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(show|mshow)\.cn\/ reject-200
 ^https?:\/\/comicapi\.manhuashe\.com\/v\d\/(ads\/adstrategys|public\/startupactivity) reject-200
 ^https?:\/\/compus\.xiaofubao\.com\/compus\/advertising reject-200
 ^https?:\/\/content-understand-strategy\.sm\.cn\/open_screen reject
 ^https?:\/\/cq11344-app-https-api-1\.ictun\.com:443\/api\/app\/v\d\/appad reject-200
-^https?:\/\/ct\.xiaojukeji\.com\/agent\/v3\/feeds reject
 ^https?:\/\/daoyu\.sdo\.com\/api\/userCommon\/getAppStartAd reject
 ^https?:\/\/data-collector\.soulapp\.cn\/api\/data\/report$ reject
 ^https?:\/\/device-box\.onethingpcs\.com\/.+\/adConf reject-200
@@ -374,7 +335,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/dsa-mfp\.fengshows\.cn\/mfp\/mfpMultipleDelivery\.do\?.+?adunitid reject
 ^https?:\/\/e\.dangdang\.com\/media\/api.+?\?action=getDeviceStartPage reject
 ^https?:\/\/edith\.xiaohongshu\.com\/api\/sns\/v\d\/user\/teenager\/status reject-dict
-^https?:\/\/emdcadvertise\.eastmoney\.com\/infoService reject
 ^https?:\/\/entree-ws\.igetget\.com\/oms\/front\/start\/push reject-200
 ^https?:\/\/entry\.ubixioe\.com\/mob\/sdk\/v\d\/endpoint reject-200
 ^https?:\/\/esdk\.tymcdn\.com\/dbGold\/m\/v2\/mobileLiveReveal\.do\? reject-dict
@@ -383,7 +343,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/fbchina\.flipchina\.cn\/v2\/ad\/query\/* reject
 ^https?:\/\/file\.mylyg\.net\/banner\/(fc[a-f0-9]{30})\.jpg reject-200
 ^https?:\/\/foodie-api\.yiruikecorp\.com\/v\d\/(banner|notice)\/overview reject
-^https?:\/\/ftapi\.10jqka\.com\.cn\/futgwapi\/api\/om\/v\d\/ad\/common\/transfer reject-200
 ^https?:\/\/games\.mobileapi\.hupu\.com\/.+?\/(search|interfaceAdMonitor|status|hupuBbsPm)/(hotkey|init|hupuBbsPm)\. reject-img
 ^https?:\/\/games\.mobileapi\.hupu\.com\/interfaceAdMonitor reject-img
 ^https?:\/\/gateway-api\.dushu365\.com\/chief-orch\/config\/config\/v100\/appConfig reject-200
@@ -441,8 +400,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/j-image\.missfresh\.cn\/img_(.+)\.gif$ reject
 ^https?:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v1\? reject-200
 ^https?:\/\/jad-api\.jin10\.com\/ad reject
-^https?:\/\/jdread-api\.jd\.com\/jdread\/api\/channel\/module\/opens reject-200
-^https?:\/\/jdread-api\.jd\.com\/jdread\/api\/popup reject-200
 ^https?:\/\/js-ad\.ayximgs\.com\.ad-universe-cdn\.hzhcbkj\.cn\/xgapp\.php\/v2\/top_notice reject-200
 ^https?:\/\/jxd524\.github\.io\/iFreeTime\/xid32uxaoecnfv2\/ reject
 ^https?:\/\/jz\.wacaijizhang\.com\/api\/banners\/newSplash reject-200
@@ -450,15 +407,11 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/learn\.chaoxing\.com\/apis\/service\/appConfig\? reject
 ^https?:\/\/lens\.leoao\.com\/lens\/.+(getUserScheme|queryAppBanners|Advert|popup) reject-200
 ^https?:\/\/list-app-m\.i4\.cn\/getopfstadinfo\.xhtml reject
-^https?:\/\/lop-proxy\.jd\.com\/queryAppHomePageMarketingRecommendRuleConfigInfo reject-200
 ^https?:\/\/m-adphone\.wenhua\.com\.cn\/ reject-200
 ^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ reject
 ^https?:\/\/m\.ads\.8le8le\.com\/adShow reject
 ^https?:\/\/m\.api\.shaoxing\.com\.cn\/v\d\/start reject-200
 ^https?:\/\/m\.caijing\.com\.cn\/startup_ad_ios\.html$ reject
-^https?:\/\/m\.ctrip\.com\/html5\/webresource\/js\/iscroll\.js$ reject
-^https?:\/\/m\.ctrip\.com\/restapi\/[\w\/]+tripAds reject
-^https?:\/\/m\.ctrip\.com\/restapi\/soa2\/\d+\/json\/getAdsList reject-200
 ^https?:\/\/m\.ibuscloud.com\/v2\/app\/getStartPage reject
 ^https?:\/\/m\.msyc\.cc\/app\/getBootPage\/v\d reject-200
 ^https?:\/\/m\.tuniu\.com\/api\/operation\/splash\/ reject
@@ -501,8 +454,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/mrobot\.(pcauto|pconline)\.com\.cn\/v\d\/ad\dp reject
 ^https?:\/\/mrobot\.pcauto\.com\.cn\/xsp\/s\/auto\/info\/(ad|preload) reject
 ^https?:\/\/mrobot\.pconline\.com\.cn\/s\/onlineinfo\/ad\/ reject
-^https?:\/\/ms\.jr\.jd\.com\/gw\/generic\/aladdin\/(new)?na\/m\/getLoadingPicture reject
-^https?:\/\/ms\.jr\.jd\.com\/gw\/generic\/base\/(new)?na\/m\/adInfo reject
 ^https?:\/\/msg\.umengcloud\.com\/admsg\/ reject
 ^https?:\/\/new-app-api\.ylyk\.com\/v1\/user\/myinfo\/adviser reject
 ^https?:\/\/newapp2\.szsmk\.com\/app\/config\/queryMainAd reject-200
@@ -529,7 +480,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/pan-api\.bitqiu\.com\/activity\/(getPromoteGuide|getUrlList) reject-200
 ^https?:\/\/patientgate\.91160\.com\/advert-api\/v\d\/advert reject-200
 ^https?:\/\/pcvideoyd\.titan\.mgtv\.com\/pb\/ reject-img
-^https?:\/\/peisongapi\.meituan\.com\/client\/getInitiateImage reject-200
 ^https?:\/\/pic1\.chelaile\.net\.cn\/adv\/ reject
 ^https?:\/\/pic\.edaijia\.cn\/adsplash\/ reject
 ^https?:\/\/pic\.k\.sohu\.com\/img\d\/wb\/tj\/ reject
@@ -552,8 +502,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/res-release\.wuta-cam\.com\/json\/ads_component_cache\.json reject
 ^https?:\/\/res\.kfc\.com\.cn\/advertisement\/ reject
 ^https?:\/\/res\.pizzahut\.com\.cn\/CRM\/phad\/apphome\/apphome reject-200
-^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/get(Ruled|Preload|PasMultiNotices) reject-200
-^https?:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget reject-200
 ^https?:\/\/restapi\.iyunmai\.com\/api\/ios\/ad\/ reject-200
 ^https?:\/\/rich\.kuwo\.cn\/AdService\/kaiping\/adinfo reject
 ^https?:\/\/richmanapi\.jxedt\.com\/api\/(ad|adplus|guideplus|banadplus) reject-200
@@ -575,14 +523,12 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/sh-gateway\.shihuo\.cn\/v\d\/services\/sh-adapi\/home\/screen reject-200
 ^https?:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/skywheel\/mishop\/splash reject-dict
 ^https?:\/\/shopapi\.io\.mi\.com\/mtop\/mf\/resource\/homePage\/pageConfig reject
-^https?:\/\/shopic\.sf-express\.com\/crm\/mobile\/common\/flashscreen reject
 ^https?:\/\/siteapi\.zaixs\.com\/.*\/start_ad reject-200
 ^https?:\/\/smkmp\.96225\.com\/smkcenter\/ad/ reject
 ^https?:\/\/sns\.amap\.com\/ws\/msgbox\/pull? reject-dict
 ^https?:\/\/sp\.kaola\.com\/api\/openad reject
 ^https?:\/\/ssl\.kohsocialapp\.qq\.com:\d+\/game\/buttons reject
 ^https?:\/\/sso\.ifanr\.com\/jiong\/IOS\/appso\/splash\/ reject
-^https?:\/\/ssp\.dzh\.com\.cn\/v2api\/adgroupjson reject
 ^https?:\/\/stat\.peopleapp\.com\/ reject
 ^https?:\/\/status\.boohee\.com\/api\/v\d\/app_square\/start_up_with_ad reject
 ^https?:\/\/superapp\.xgimi\.com\/api/v1\/app\/ad\/configs\?_sort=createdAt:Adesc reject-200
@@ -602,7 +548,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/tqt\.weibo\.cn\/api\/advert\/ reject
 ^https?:\/\/tqt\.weibo\.cn\/overall\/redirect\.php\?r=(tqt_sdkad|tqtad) reject
 ^https?:\/\/track\.mm\.taou\.com/v\d\/track reject
-^https?:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query$ reject-200
 ^https?:\/\/us\.l\.qq\.com\/exapp\?spsa=\d reject
 ^https?:\/\/v\d-api\.miaopai\.com\/miaopai\/advertisement\/ reject
 ^https?:\/\/venus\.yhd\.com\/memhome\/launchConfig reject
@@ -619,9 +564,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/webboot\.zhangyue\.com\/zyapi\/bookstore\/ad\/ reject
 ^https?:\/\/webboot\.zhangyue\.com\/zycl\/api\/ad\/ reject
 ^https?:\/\/weibointl\.api\.weibo\.cn\/portal\.php\?a=get_coopen_ads reject
-^https?:\/\/wmapi\.meituan\.com\/api\/v\d+\/loadInfo? reject
-^https?:\/\/wmapi\.meituan\.com\/api\/v\d\/(openscreen\?ad|loadInfo\?|startpicture) reject-200
-^https?:\/\/wmapi\.meituan\.com\/api\/v\d\/startpicture reject
 ^https?:\/\/www1\.elecfans\.com\/www\/delivery\/ reject
 ^https?:\/\/www\.ahzs10000\.com\/palmhall\/client\/base\/newVerson_getStartUp\.action reject-200
 ^https?:\/\/www\.bodivis\.com\.cn\/app\/splashAdvertise reject
@@ -632,7 +574,6 @@ RULE-SET,https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shad
 ^https?:\/\/www\.flyertea\.com\/source\/plugin\/mobile\/mobile\.php\?module=advis reject
 ^https?:\/\/www\.inoreader\.com\/adv\/ reject
 ^https?:\/\/www\.kujiale\.com\/app\/queryOpenPage reject-200
-^https?:\/\/www\.meituan\.com\/api\/v\d\/appstatus\? reject
 ^https?:\/\/www\.pansearch\.me\/api\/adsite reject-dict
 ^https?:\/\/www\.xiaohongshu\.com\/api\/sns\/v\d\/ads\/ reject-dict
 ^https?:\/\/www\.xiaohongshu\.com\/api\/sns\/v\d\/system_service\/splash_config reject
@@ -655,5 +596,5 @@ https://dynamicad.kfc.com.cn/api/app5/homepage/ai/popup reject-200
 # HTTPDNS 拦截已移除：会破坏 App 正常解析，且对广告拦截收益有限。
 
 [MITM]
-hostname = %APPEND% *.5eplay.com, *.chelaile.net.cn, *.chelaileapp.cn, *.didapinche.com, *.fenbi.com, *.flyert.com, *.k.sohu.com, *.kakamobi.cn, *.kingsoft-office-service.com, *.laichon.com, *.ott.cibntv.net, *.peopleapp.com, *.reader.qq.com, *.tipatipa.xyz, *.tv.sohu.com, *.umetrip.com, *.uve.weibo.com, *.weathercn.com, *.yuanfudao.com, *.yuxueyuan.cn, *.zdmimg.com, *.zongheng.com, *gaoqingdianshi.com, *.manhuaren.com, 3g.csair.com, 3pp.starbucks.com.cn, 4gimg.map.qq.com, 5eplay.com, a.qiumibao.com, aag.enmonster.com, aastocks.com, access.mypikpak.com, acs-m.freshippo.com, acs.m.taobao.com, act.vip.iqiyi.com, ad.cj.sina.cn, ad.lofter.com, ad.mcloud.139.com, ad.xiaotucc.com, adm.10jqka.com.cn, adpai.thepaper.cn, adproxy.autohome.com.cn, ads.closeli.cn, adsoss.zhinengxiyifang.cn, advertise.bczeducation.cn, aikanvod.miguvideo.com, amap-aos-info-nogw.amap.com, api*.futunn.com, api-fouth-mem.huazhu.com, api-mifit*.huami.com, api-mifit-cn2.zepp.com, api-new.app.acfun.cn, api-release.wuta-cam.com, api.00bang.cn, api.21ec74.com, api.21jingji.com, api.abema.io, api.ahmobile.cn, api.applovefrom.com, api.bjxkhc.com, api.blibee.com, api.caijingmobile.com, api.catch.gift, api.cdmcaac.com, api.club.lenovo.cn, api.coolapk.com, api.dangdang.com, api.dnurse.com, api.douban.com, api.gameplus.qq.com, api.gamer.com.tw, api.gotokeep.com, api.hanju.koudaibaobao.com, api.haohaozhu.cn, api.hellobike.com, api.internetofcity.cn, api.ireader.mobi, api.izuiyou.com, api.jr.mi.com, api.jxedt.com, api.kkmh.com, api.kmovie.gifshow.com, api.kuaidihelp.com, api.kurobbs.com, api.laifeng.com, api.m.jd.com, api.m.mi.com, api.maoyan.com, api.mcd.cn, api.medlive.cn, api.merach.com, api.mgzf.com, api.moomoo.com, api.mwee.cn, api.psy-1.com, api.qbb6.com, api.qd-metro.com, api.qiuduoduo.cn, api.rr.tv, api.sfacg.com, api.smart.jd.com, api.sodalife.xyz, api.songguo7.com, api.taou.com, api.tipsoon.com, api.touker.com, api.ulife.group, api.vistopia.com.cn, api.vuevideo.net, api.waitwaitpay.com, api.wallstreetcn.com, api.weibo.cn, api.wfdata.club, api.wmpvp.com, api.xiachufang.com, api.xiaoheihe.cn, api.xiaoyi.com, api.xueqiu.com, api.yikaobang.com.cn, api.yizhibo.com, api.yonghuivip.com, api.ys7.com, api.zcool.com.cn, api.zhuishushenqi.com, api1.34580.com, api2.picooc.com, api3.cls.cn, api4.bybutter.com, apiproxy.zuche.com, apis.alenable.com, apis.lifeweek.com.cn, app-api.medsci.cn, app-api.niu.com, app-cdn.2q10.com, app-gateway.leisuapi.com, app-gw.csdn.net, app.10099.com.cn, app.58.com, app.api.d3yuiw4.com, app.api.ke.com, app.api.qjjfin.com, app.api.versa-ai.com, app.badmintoncn.com, app.c.nf.migu.cn, app.ddpai.com, app.dewu.com, app.duxiaoman.com, app.flymodem.com.cn, app.hbooker.com, app.homeinns.com, app.ibuscloud.com, app.jiantou8.com, app.mixcapp.com, app.poizon.com, app.variflight.com, app.yinlun.cc, app.yinxiang.com, app.zhuanzhuan.com, app2.autoimg.cn, app3.qdaily.com, appactive.1234567.com.cn, appapi.huazhu.com, appconf.mail.163.com, apps.api.ke.com, appwk.baidu.com, axxd.xmseeyouyima.com, babytree.com, bbs-api.miyoushe.com, bgw.xinyue.qq.com, bp-api.bestv.com.cn, business.msstatic.com, bvmind.qqvideo.tc.qq.com, c.tieba.baidu.com, cap.caocaokeji.cn, capi.lkcoffee.com, capi.mwee.cn, carapp.gtmc.com.cn, careapi.oclean.com, ccsp-egmas.sf-express.com, cdke.youdao.com, cdn-evone-ceph.echargenet.com, cdn.api.fotoable.com, cdn.cmgadx.com, cdn.dianshihome.com, cdnfile1.msstatic.com, client-api.oray.com, client.mail.163.com, client.qunar.com, client.tujia.com, cmsapi.wifi8.com, cmt.comp.360os.com, cn-acs.m.cainiao.com, cn-app.narwaltech.com, comicapi.manhuashe.com, compus.xiaofubao.com, conf.diditaxi.com.cn, cq11344-app-https-api-1.ictun.com, ct.xiaojukeji.com, customer-app.sto.cn, daoyu.sdo.com, data-collector.soulapp.cn, dcloud.net.cn, device-box.onethingpcs.com, dict-mobile.iciba.com, dili.bdatu.com, dispatcher.camera360.com, dj.palmestore.com, djcapp.game.qq.com, dl-cu-hz.lechange.cn, dq.dxy.cn, dsa-mfp.fengshows.cn, dynamicad.kfc.com.cn, e.dangdang.com, edith.xiaohongshu.com, emdcadvertise.eastmoney.com, entree-ws.igetget.com, esdk.tymcdn.com, evs.500.com, explorer.tratao.com, fbchina.flipchina.cn, fenbi.com, file.dian.so, file.mylyg.net, foodie-api.yiruikecorp.com, ftapi.10jqka.com.cn, gameapi.hellobike.com, games.mobileapi.hupu.com, gateway-api.dushu365.com, gateway.36kr.com, gateway.abite.com, gateway.shouqiev.com, gateway2.etnet.com.hk, gfp.veta.naver.com, gha.ghac.cn, goblin.hupu.com, god.gameyw.netease.com, gongdu.youshu.cc, guanyu.longfor.com, gw-app-gateway.gwmapp-w.com, gw-passenger-wap.01zhuanche.com, gw-passenger.01zhuanche.com, gw.aihuishou.com, gw.csdn.net, gw.kaola.com, hd.mina.mi.com, hdgateway.zto.com, helper.2bulu.com, hfapp-service.qweather.net, hkj178.com, home.mi.com, homefront.qunar.com, htwkop.xiaojukeji.com, huami.com, hwimg.beingfine.cn, hxqapi.hiyun.tv, i.ys7.com, i.zhaojinapp.com, ib-soft.net, icc.one, iface.iqiyi.com, iface2.iqiyi.com, igetcool-gateway.igetcool.com, ih2.ireader.com, images.qmai.cn, imeclient.openspeech.cn, img.jiemian.com, img2.autoimg.cn, info.mina.xiaoaisound.com, intl.iqiyi.com, ios.sspai.com, ios.wps.cn, iphone.ac.qq.com, j-image.missfresh.cn, j1.pupuapi.com, jad-api.jin10.com, jdread-api.jd.com, js-ad.ayximgs.com, js-ad.ayximgs.com.ad-universe-cdn.hzhcbkj.cn, jxd524.github.io, jz.wacaijizhang.com, lchttpapi.xczim.com, learn.chaoxing.com, learnywhere.cn, lens.leoao.com, list-app-m.i4.cn, lop-proxy.jd.com, m-adphone.wenhua.com.cn, m.api.shaoxing.com.cn, m.caijing.com.cn, m.ctrip.com, m.ibuscloud.com, m.meitun.com, m.msyc.cc, m.tuniu.com, m.you.163.com, ma-adx.ctrip.com, mage*.if.qidian.com, maicai.api.ddxq.mobi, mama.dxy.com, mapi.appvipshop.com, mapi.dangdang.com, mapi.mafengwo.cn, mapi.sfbest.com, mbd.baidu.com, media.qyer.com, member.lxjchina.com.cn, mime.baidu.com, minicap.caocaokeji.cn, miniprogram.ishansong.com, mix-api.camera360.com, mlol.qt.qq.com, mob.bz.mgtv.com, mob.mddcloud.com.cn, mobile-api.imlaidian.com, mobile-pic.cache.iciba.com, mobile.api.mgtv.com, mobileapi-v6.elong.com, mobileapi.xiamenair.com, mpcs.suning.com, mpos-pic.helipay.com, mrobot.pcauto.com.cn, mrobot.pconline.com.cn, ms.jr.jd.com, mxsa.mxbc.net, nam.veta.naver.com, new-app-api.ylyk.com, newapp2.szsmk.com, newclient.map.baidu.com, news.ssp.qq.com, newsuperapp.ftms.com.cn, nnapp.cloudbae.cn, notify.baicizhan.com, nuc.api.mgtv.com, oneapp-api.faw-vw.com, open.78dm.net, open.fitdays.cn, open.qyer.com, open.taou.com, open3.vistastory.com, orders.kfc.com.cn, overseas.weico.cc, p.du.163.com, p0.pipi.cn, pages.xiaohongshu.com, pan-api.bitqiu.com, passenger.t3go.cn, passengerapi.saicmobility.com, patientgate.91160.com, pcvideoyd.titan.mgtv.com, pdapis.pdnews.cn, peisongapi.meituan.com, pic.edaijia.cn, pipi.4kya.com, pjlapi.paojd.cn, plt.yorentown.com, promotion.medlive.cn, pss.txffp.com, pzoap.moedot.net, qadx.qinlinad.com, qapi.huolala.cn, qt.qq.com, quanguo.mygolbs.com, r.inews.qq.com, referee.xiaohongshu.com, render-oss-cdn.amap.com, rengine-platform.llsapp.com, res-release.wuta-cam.com, res.hongyibo.com.cn, res.kfc.com.cn, res.pizzahut.com.cn, res.xiaojukeji.com, restapi.iyunmai.com, rich.kuwo.cn, richmanapi.jxedt.com, router-app-api.jdcloud.com, rtbapi.douyucdn.cn, s.jiediankeji.com, s1.api.tv.itc.cn, sdk.alibaba.com.ailbaba.me, service.4gtv.tv, service.busi.inke.cn, service.iciba.com, sh-gateway.shihuo.cn, shop-api.retail.mi.com, shopapi.io.mi.com, shopic.sf-express.com, siteapi.zaixs.com, smarket.dian.so, smkmp.96225.com, sns.amap.com, sp.kaola.com, ssl.kohsocialapp.qq.com, sso.ifanr.com, ssp.dzh.com.cn, status.boohee.com, superapp.kiwa-tech.com, superapp.xgimi.com, supplier-api.imdada.cn, support.you.163.com, suyun-guest.daojia.com, switch.jumpvg.com, tagit.hyhuo.com, tcmobileapi.17usoft.com, td.cgmcare.cn, thor.weidian.com, tiku.zhan.com, tipatipa.xyz, tk.lanjiyin.com, tk.lanjiyin.com.cn, tm-api.pin-dao.cn, top-widgets-api.xiaozujian.com, tqt.weibo.cn, track.mm.taou.com, triangle.wearemanner.com, ucmp.sf-express.com, umetrip.com, venus.yhd.com, vidz.3hxq.cn, vip7.fzwdyy.cn, vod-movie.maoyan.com, vv.video.qq.com, wallpaper.soutushenqi.com, wap.ngchina.cn, wcprd.hilton.com, wcprd.hilton.com.cn, webapi.qmai.cn, webboot.zhangyue.com, webchatapp.fcbox.com, wechat-api.i-xiaoma.com.cn, weibointl.api.weibo.cn, wmapi.meituan.com, www.ahzs10000.com, www.bodivis.com.cn, www.cntv.com, www.ctm.net, www.deppon.com, www.flyertea.com, www.inoreader.com, www.kujiale.com, www.meituan.com, www.pansearch.me, www.xiaohongshu.com, www.xqpark.cn, www.zjyilin.com, www1.elecfans.com, wx.bthhotels.com, wx.maoyan.com, wxapp.bestwehotel.com, wxproj.seeyouyima.com, wxs-weixin.sd.zhumanggroup.com, xapi.xinmanhua.net, xueqiu.com, ytmsout.radio.cn, yxhd.hori-gz.com, yyfapi.huatu.com, zjdr666.com, zjh5api.ott4china.com, zone.guiderank-app.com, zongheng.com, ztoread.ziroom.com
+hostname = %APPEND% *.5eplay.com, *.chelaile.net.cn, *.chelaileapp.cn, *.didapinche.com, *.fenbi.com, *.flyert.com, *.k.sohu.com, *.kakamobi.cn, *.kingsoft-office-service.com, *.laichon.com, *.ott.cibntv.net, *.peopleapp.com, *.reader.qq.com, *.tipatipa.xyz, *.tv.sohu.com, *.umetrip.com, *.uve.weibo.com, *.weathercn.com, *.yuanfudao.com, *.yuxueyuan.cn, *.zdmimg.com, *.zongheng.com, *gaoqingdianshi.com, *.manhuaren.com, 3g.csair.com, 3pp.starbucks.com.cn, 4gimg.map.qq.com, 5eplay.com, a.qiumibao.com, aag.enmonster.com, aastocks.com, access.mypikpak.com, act.vip.iqiyi.com, ad.cj.sina.cn, ad.lofter.com, ad.mcloud.139.com, ad.xiaotucc.com, adpai.thepaper.cn, adproxy.autohome.com.cn, ads.closeli.cn, adsoss.zhinengxiyifang.cn, advertise.bczeducation.cn, aikanvod.miguvideo.com, amap-aos-info-nogw.amap.com, api-fouth-mem.huazhu.com, api-mifit*.huami.com, api-mifit-cn2.zepp.com, api-new.app.acfun.cn, api-release.wuta-cam.com, api.00bang.cn, api.21ec74.com, api.21jingji.com, api.abema.io, api.ahmobile.cn, api.applovefrom.com, api.bjxkhc.com, api.blibee.com, api.caijingmobile.com, api.catch.gift, api.cdmcaac.com, api.club.lenovo.cn, api.coolapk.com, api.dangdang.com, api.dnurse.com, api.douban.com, api.gameplus.qq.com, api.gamer.com.tw, api.gotokeep.com, api.hanju.koudaibaobao.com, api.haohaozhu.cn, api.hellobike.com, api.internetofcity.cn, api.ireader.mobi, api.izuiyou.com, api.jr.mi.com, api.jxedt.com, api.kkmh.com, api.kmovie.gifshow.com, api.kuaidihelp.com, api.kurobbs.com, api.laifeng.com, api.m.mi.com, api.maoyan.com, api.mcd.cn, api.medlive.cn, api.merach.com, api.mgzf.com, api.mwee.cn, api.psy-1.com, api.qbb6.com, api.qd-metro.com, api.qiuduoduo.cn, api.rr.tv, api.sfacg.com, api.sodalife.xyz, api.songguo7.com, api.taou.com, api.tipsoon.com, api.touker.com, api.ulife.group, api.vistopia.com.cn, api.vuevideo.net, api.waitwaitpay.com, api.wallstreetcn.com, api.weibo.cn, api.wfdata.club, api.wmpvp.com, api.xiachufang.com, api.xiaoheihe.cn, api.xiaoyi.com, api.xueqiu.com, api.yikaobang.com.cn, api.yizhibo.com, api.yonghuivip.com, api.ys7.com, api.zcool.com.cn, api.zhuishushenqi.com, api1.34580.com, api2.picooc.com, api3.cls.cn, api4.bybutter.com, apiproxy.zuche.com, apis.alenable.com, apis.lifeweek.com.cn, app-api.medsci.cn, app-api.niu.com, app-cdn.2q10.com, app-gateway.leisuapi.com, app-gw.csdn.net, app.10099.com.cn, app.58.com, app.api.d3yuiw4.com, app.api.qjjfin.com, app.api.versa-ai.com, app.badmintoncn.com, app.c.nf.migu.cn, app.ddpai.com, app.flymodem.com.cn, app.hbooker.com, app.homeinns.com, app.ibuscloud.com, app.jiantou8.com, app.mixcapp.com, app.variflight.com, app.yinlun.cc, app.yinxiang.com, app.zhuanzhuan.com, app2.autoimg.cn, app3.qdaily.com, appapi.huazhu.com, appconf.mail.163.com, appwk.baidu.com, axxd.xmseeyouyima.com, babytree.com, bbs-api.miyoushe.com, bgw.xinyue.qq.com, bp-api.bestv.com.cn, business.msstatic.com, bvmind.qqvideo.tc.qq.com, c.tieba.baidu.com, cap.caocaokeji.cn, capi.lkcoffee.com, capi.mwee.cn, carapp.gtmc.com.cn, careapi.oclean.com, cdke.youdao.com, cdn-evone-ceph.echargenet.com, cdn.api.fotoable.com, cdn.cmgadx.com, cdn.dianshihome.com, cdnfile1.msstatic.com, client-api.oray.com, client.mail.163.com, cmsapi.wifi8.com, cmt.comp.360os.com, cn-app.narwaltech.com, comicapi.manhuashe.com, compus.xiaofubao.com, cq11344-app-https-api-1.ictun.com, customer-app.sto.cn, daoyu.sdo.com, data-collector.soulapp.cn, dcloud.net.cn, device-box.onethingpcs.com, dict-mobile.iciba.com, dili.bdatu.com, dispatcher.camera360.com, dj.palmestore.com, djcapp.game.qq.com, dl-cu-hz.lechange.cn, dq.dxy.cn, dsa-mfp.fengshows.cn, dynamicad.kfc.com.cn, e.dangdang.com, edith.xiaohongshu.com, entree-ws.igetget.com, esdk.tymcdn.com, evs.500.com, explorer.tratao.com, fbchina.flipchina.cn, fenbi.com, file.dian.so, file.mylyg.net, foodie-api.yiruikecorp.com, gameapi.hellobike.com, games.mobileapi.hupu.com, gateway-api.dushu365.com, gateway.36kr.com, gateway.abite.com, gateway.shouqiev.com, gateway2.etnet.com.hk, gfp.veta.naver.com, gha.ghac.cn, goblin.hupu.com, god.gameyw.netease.com, gongdu.youshu.cc, guanyu.longfor.com, gw-app-gateway.gwmapp-w.com, gw-passenger-wap.01zhuanche.com, gw-passenger.01zhuanche.com, gw.aihuishou.com, gw.csdn.net, gw.kaola.com, hd.mina.mi.com, hdgateway.zto.com, helper.2bulu.com, hfapp-service.qweather.net, hkj178.com, home.mi.com, homefront.qunar.com, huami.com, hwimg.beingfine.cn, hxqapi.hiyun.tv, i.ys7.com, i.zhaojinapp.com, ib-soft.net, icc.one, iface.iqiyi.com, iface2.iqiyi.com, igetcool-gateway.igetcool.com, ih2.ireader.com, images.qmai.cn, imeclient.openspeech.cn, img.jiemian.com, img2.autoimg.cn, info.mina.xiaoaisound.com, intl.iqiyi.com, ios.sspai.com, ios.wps.cn, iphone.ac.qq.com, j-image.missfresh.cn, j1.pupuapi.com, jad-api.jin10.com, js-ad.ayximgs.com, js-ad.ayximgs.com.ad-universe-cdn.hzhcbkj.cn, jxd524.github.io, jz.wacaijizhang.com, lchttpapi.xczim.com, learn.chaoxing.com, learnywhere.cn, lens.leoao.com, list-app-m.i4.cn, m-adphone.wenhua.com.cn, m.api.shaoxing.com.cn, m.caijing.com.cn, m.ibuscloud.com, m.meitun.com, m.msyc.cc, m.tuniu.com, m.you.163.com, ma-adx.ctrip.com, mage*.if.qidian.com, maicai.api.ddxq.mobi, mama.dxy.com, mapi.appvipshop.com, mapi.dangdang.com, mapi.mafengwo.cn, mapi.sfbest.com, mbd.baidu.com, media.qyer.com, member.lxjchina.com.cn, mime.baidu.com, minicap.caocaokeji.cn, miniprogram.ishansong.com, mix-api.camera360.com, mlol.qt.qq.com, mob.bz.mgtv.com, mob.mddcloud.com.cn, mobile-api.imlaidian.com, mobile-pic.cache.iciba.com, mobile.api.mgtv.com, mobileapi-v6.elong.com, mobileapi.xiamenair.com, mpcs.suning.com, mpos-pic.helipay.com, mrobot.pcauto.com.cn, mrobot.pconline.com.cn, mxsa.mxbc.net, nam.veta.naver.com, new-app-api.ylyk.com, newapp2.szsmk.com, newclient.map.baidu.com, news.ssp.qq.com, newsuperapp.ftms.com.cn, nnapp.cloudbae.cn, notify.baicizhan.com, nuc.api.mgtv.com, oneapp-api.faw-vw.com, open.78dm.net, open.fitdays.cn, open.qyer.com, open.taou.com, open3.vistastory.com, orders.kfc.com.cn, overseas.weico.cc, p.du.163.com, p0.pipi.cn, pages.xiaohongshu.com, pan-api.bitqiu.com, passenger.t3go.cn, passengerapi.saicmobility.com, patientgate.91160.com, pcvideoyd.titan.mgtv.com, pdapis.pdnews.cn, pic.edaijia.cn, pipi.4kya.com, pjlapi.paojd.cn, plt.yorentown.com, promotion.medlive.cn, pss.txffp.com, pzoap.moedot.net, qadx.qinlinad.com, qapi.huolala.cn, qt.qq.com, quanguo.mygolbs.com, r.inews.qq.com, referee.xiaohongshu.com, render-oss-cdn.amap.com, rengine-platform.llsapp.com, res-release.wuta-cam.com, res.hongyibo.com.cn, res.kfc.com.cn, res.pizzahut.com.cn, restapi.iyunmai.com, rich.kuwo.cn, richmanapi.jxedt.com, rtbapi.douyucdn.cn, s.jiediankeji.com, s1.api.tv.itc.cn, sdk.alibaba.com.ailbaba.me, service.4gtv.tv, service.busi.inke.cn, service.iciba.com, sh-gateway.shihuo.cn, shop-api.retail.mi.com, shopapi.io.mi.com, siteapi.zaixs.com, smarket.dian.so, smkmp.96225.com, sns.amap.com, sp.kaola.com, ssl.kohsocialapp.qq.com, sso.ifanr.com, status.boohee.com, superapp.kiwa-tech.com, superapp.xgimi.com, supplier-api.imdada.cn, support.you.163.com, suyun-guest.daojia.com, switch.jumpvg.com, tagit.hyhuo.com, tcmobileapi.17usoft.com, td.cgmcare.cn, thor.weidian.com, tiku.zhan.com, tipatipa.xyz, tk.lanjiyin.com, tk.lanjiyin.com.cn, tm-api.pin-dao.cn, top-widgets-api.xiaozujian.com, tqt.weibo.cn, track.mm.taou.com, triangle.wearemanner.com, umetrip.com, venus.yhd.com, vidz.3hxq.cn, vip7.fzwdyy.cn, vod-movie.maoyan.com, vv.video.qq.com, wallpaper.soutushenqi.com, wap.ngchina.cn, wcprd.hilton.com, wcprd.hilton.com.cn, webapi.qmai.cn, webboot.zhangyue.com, webchatapp.fcbox.com, wechat-api.i-xiaoma.com.cn, weibointl.api.weibo.cn, www.ahzs10000.com, www.bodivis.com.cn, www.cntv.com, www.ctm.net, www.deppon.com, www.flyertea.com, www.inoreader.com, www.kujiale.com, www.pansearch.me, www.xiaohongshu.com, www.xqpark.cn, www.zjyilin.com, www1.elecfans.com, wx.bthhotels.com, wx.maoyan.com, wxapp.bestwehotel.com, wxproj.seeyouyima.com, wxs-weixin.sd.zhumanggroup.com, xapi.xinmanhua.net, xueqiu.com, ytmsout.radio.cn, yxhd.hori-gz.com, yyfapi.huatu.com, zjdr666.com, zjh5api.ott4china.com, zone.guiderank-app.com, zongheng.com, ztoread.ziroom.com
 h2 = true
