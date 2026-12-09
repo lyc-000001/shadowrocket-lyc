@@ -4406,6 +4406,7 @@ check("Delivery, Weibo, Zhihu and NetEase modules reject QUIC, block HTTPDNS, en
     const txt = read(file);
     assert.ok(txt.includes("dns.jd.com") && txt.includes("101.124.19.122/32"), file + " blocks JD HTTPDNS");
     assert.ok(txt.includes("cn-acs.m.cainiao.com") && txt.includes("consumer.fcbox.com"), file + " covers real Cainiao & Fengchao hosts");
+    assert.ok(txt.includes("acs.m.goofish.com") && txt.includes("g-acs.m.goofish.com"), file + " covers Xianyu Goofish MTOP hosts");
     assert.ok(txt.includes("poplayer.template.alibaba.com") && txt.includes("amdc.m.ele.me"), file + " covers Taobao poplayer & Eleme AMDC");
     assert.ok(!/functionId=[^\n]*deliverLayer/.test(txt), file + " must not reject-dict JD deliverLayer");
   }
@@ -4613,6 +4614,58 @@ for (const platform of ["loon", "egern", "shadowrocket"]) {
     assert.equal(pddRenderOut.ui.bottom_section, undefined);
     assert.equal(pddRenderOut.ui.keep, true);
     assert.equal(pddRenderOut.bottom_section_list, undefined);
+
+    // 6. 闲鱼 (acs.m.goofish.com / g-acs.m.goofish.com)：AMDC UA 拦截、首页/搜索/详情推荐去广告与我的页净化
+    if (platform !== "egern") {
+      const gfAmdc = "https://amdc.m.goofish.com/amdc/mobileDispatch";
+      const xyReq = run(file, "", gfAmdc, { block_ads: true, clean_ui: true }, {
+        $request: { url: gfAmdc, headers: { "User-Agent": "%E9%97%B2%E9%B1%BC/7.18.20 (iPhone; iOS 18.1)" } },
+        $response: undefined,
+      });
+      assert.equal(xyReq.response && xyReq.response.status, 404, "Xianyu AMDC must be rejected");
+    }
+
+    const gfHome = '{"data":{"homeTopList":[{"sectionType":"kingkongDo","id":1},{"sectionType":"activityBanner","id":2}],"sections":[{"template":{"name":"idlefish_home_new_commodity_card"},"data":{"itemId":881234567890123456,"clickParam":{"args":{"cardType":"item"}}}},{"template":{"name":"idlefish_ad"},"data":{"clickParam":{"args":{"cardType":"mamaAD"}}}},{"data":{"clickParam":{"args":{"cardType":"homeMultiBanner"}}}}]}}';
+    const gfHomeRaw = run(file, gfHome, "https://acs.m.goofish.com/gw/mtop.taobao.idlehome.home.nextfresh/1.0/").body;
+    assert.ok(gfHomeRaw && gfHomeRaw.includes("881234567890123456"), "Xianyu 18-digit itemId must preserve precision");
+    const gfHomeOut = JSON.parse(gfHomeRaw).data;
+    assert.deepEqual(gfHomeOut.homeTopList.map((x) => x.sectionType), ["kingkongDo"]);
+    assert.equal(gfHomeOut.sections.length, 1);
+
+    const gfSearch = JSON.stringify({
+      data: {
+        resultList: [
+          { id: "real_item", data: { item: { main: { clickParam: { args: { biz_type: "item" } } } } } },
+          { id: "search_ad", data: { item: { main: { exContent: { dislikeFeedback: { clickParam: { args: { bizType: "ad" } } } } } } } },
+        ],
+      },
+    });
+    const gfSearchOut = JSON.parse(run(file, gfSearch, "https://g-acs.m.goofish.com/gw/mtop.taobao.idlemtopsearch.search/1.0/").body).data;
+    assert.deepEqual(gfSearchOut.resultList.map((x) => x.id), ["real_item"]);
+
+    const gfActivate = JSON.stringify({
+      data: { cardList: [{ type: "history", items: ["iPhone"] }, { type: "hot", cardData: { hotwords: ["推广词"], title: "热搜" } }] },
+    });
+    const gfActivateOut = JSON.parse(run(file, gfActivate, "https://acs.m.goofish.com/gw/mtop.taobao.idlemtopsearch.item.search.activate/1.0/").body).data;
+    assert.deepEqual(gfActivateOut.cardList[0].items, ["iPhone"]);
+    assert.equal(gfActivateOut.cardList[1].cardData.hotwords, undefined);
+
+    const gfMy = JSON.stringify({
+      data: {
+        ability: [{ id: "popup" }],
+        container: {
+          sections: [
+            { sectionBizCode: "header", template: { name: "my_fy25_header" }, item: { level: { exContent: { tips: "开通鱼小铺" } } } },
+            { sectionBizCode: "entry2025", template: { name: "my_fy25_tools" } },
+            { sectionBizCode: "activity_banner", template: { name: "my_fy25_banner" } },
+          ],
+        },
+      },
+    });
+    const gfMyOut = JSON.parse(run(file, gfMy, "https://acs.m.goofish.com/gw/mtop.idle.user.page.my.adapter/1.0/").body).data;
+    assert.equal(gfMyOut.ability, undefined);
+    assert.deepEqual(gfMyOut.container.sections.map((s) => s.sectionBizCode), ["header", "entry2025"]);
+    assert.equal(gfMyOut.container.sections[0].item.level, undefined);
   });
 }
 

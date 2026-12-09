@@ -1,11 +1,11 @@
 #=======================================================================================
 # Shopping Clean — Egern 模块
 #
-# 京东、淘宝、菜鸟裹裹、丰巢、拼多多、美团、饿了么去开屏、弹窗浮层、素材 CDN 与信息流竞价推广卡片（阻断 HTTPDNS 绕过）。
+# 京东、淘宝、闲鱼、菜鸟裹裹、丰巢、拼多多、美团、饿了么去开屏、弹窗浮层、素材 CDN 与信息流竞价推广卡片（阻断 HTTPDNS 绕过）。
 #=======================================================================================
 
 name: "Shopping Clean"
-description: "京东、淘宝、菜鸟裹裹、丰巢、拼多多、美团、饿了么去开屏、弹窗浮层、素材 CDN 与信息流竞价推广卡片。"
+description: "京东、淘宝、闲鱼、菜鸟裹裹、丰巢、拼多多、美团、饿了么去开屏、弹窗浮层、素材 CDN 与信息流竞价推广卡片。"
 author: "xzavier-amico"
 homepage: "https://github.com/lyc-000001/shadowrocket-lyc"
 icon: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/icon/delivery.png"
@@ -13,12 +13,12 @@ icon: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/icon/d
 env_schema:
   block_ads:
     name: "去购物与快递广告"
-    description: "过滤京东、淘宝、菜鸟裹裹、丰巢、拼多多、美团、饿了么的开屏、弹窗浮层与搜索/推荐流里的 CPC/CPM/P4P 竞价广告"
+    description: "过滤京东、淘宝、闲鱼、菜鸟裹裹、丰巢、拼多多、美团、饿了么的开屏、弹窗浮层与搜索/推荐流里的 CPC/CPM/P4P/阿里妈妈竞价广告"
     default_value: "true"
     options: ["true", "false"]
   clean_ui:
     name: "精简金融与娱乐模块"
-    description: "隐藏京东大促/白条/金条/Plus 推广楼层、淘宝借钱/小游戏、拼多多多多视频/月卡入口、菜鸟裹酱/果园/非物流消息等营销模块"
+    description: "隐藏京东大促/白条/金条/Plus 推广楼层、淘宝借钱/小游戏、闲鱼省钱频道/我的页营销横幅与底部商品流、拼多多多多视频/月卡入口、菜鸟裹酱/果园/非物流消息等营销模块"
     default_value: "true"
     options: ["true", "false"]
 
@@ -48,6 +48,13 @@ rules:
       match:
         - domain_suffix:
             match: "tmall.com"
+        - protocol:
+            match: quic
+      policy: REJECT
+  - and:
+      match:
+        - domain_suffix:
+            match: "goofish.com"
         - protocol:
             match: quic
       policy: REJECT
@@ -380,16 +387,13 @@ rules:
       match: "app-monitor.ele.me"
       policy: REJECT
   - domain_suffix:
-      match: "client-api.ele.me"
-      policy: REJECT
-  - domain_suffix:
       match: "grand.ele.me"
       policy: REJECT
   - domain_suffix:
-      match: "mobile-pubt.ele.me"
+      match: "newton-api.ele.me"
       policy: REJECT
   - domain_suffix:
-      match: "newton-api.ele.me"
+      match: "iyes.youku.com"
       policy: REJECT
   - domain:
       match: "ad.ele.me"
@@ -419,6 +423,8 @@ url_rewrites:
     location: "http://reject-dict/"
   - match: "^https?:\\/\\/guide-acs\\.m\\.taobao\\.com\\/gw\\/mtop\\.taobao\\.volvo\\.secondfloor\\.getconfig"
     location: "http://reject-dict/"
+  - match: "^https?:\\/\\/(?:g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.(?:taobao\\.idlecommerce\\.splash\\.ads|taobao\\.idlemtop\\.splash\\.ads|idle\\.splash\\.ads|idle\\.ad\\.expose|taobao\\.idle\\.ad\\.|taobao\\.idle\\.user\\.strategy\\.list|taobao\\.idlemtopsearch\\.search\\.shade|taobao\\.idle\\.local\\.near\\.by\\.corner\\.info|taobao\\.idle\\.playboy\\.recommend)\\b"
+    location: "http://reject-dict/"
   - match: "^https?:\\/\\/(?:cn-acs|acs)\\.m\\.cainiao\\.com\\/gw\\/mtop\\.(?:cainiao\\.(?:adkeyword\\.get|adx|ad\\.|cncommunity\\.my\\.station\\.query|guoguo\\.nbnetflow\\.ads\\.(?:batch\\.show\\.v2|index)|nbopen\\.miniapp\\.recommend|nbmensa\\.research\\.researchservice\\.(?:acquire|event|close)|nbpresentation\\.(?:homepage\\.merge|tabbar\\.marketing)\\.get)|com\\.cainiao\\.(?:cnactivitycenter|cncreditmarket\\.hit\\.getactivityhit|longquan\\.place\\.getpageresourcecontent))"
     location: "http://reject-dict/"
   - match: "^https?:\\/\\/(?:guide-acs\\.m\\.taobao\\.com|netflow-mtop\\.cainiao\\.com)\\/gw\\/mtop\\.cainiao\\.(?:adx\\.flyad\\.getad|guoguo\\.nbnetflow\\.ads)"
@@ -433,7 +439,7 @@ url_rewrites:
     location: "http://reject/"
   - match: "^https?:\\/\\/wmapi\\.meituan\\.com\\/api\\/v\\d+\\/(?:ad|loadInfo|startpicture|openscreen)(?:[/?]|$)"
     location: "http://reject-dict/"
-  - match: "^https?:\\/\\/apimobile\\.meituan\\.com\\/(?:group\\/v\\d+\\/(?:ad|recommend\\/unity\\/recommends)|abtest\\/v\\d+\\/ad|appupdate)"
+  - match: "^https?:\\/\\/apimobile\\.meituan\\.com\\/(?:group\\/v\\d+\\/ad|abtest\\/v\\d+\\/ad)"
     location: "http://reject-dict/"
   - match: "^https?:\\/\\/mapi\\.meituan\\.com\\/(?:launch\\/v\\d+\\/ad|v\\d+\\/ad)(?:[/?]|$)"
     location: "http://reject-dict/"
@@ -447,8 +453,6 @@ url_rewrites:
     location: "http://reject-img/"
   - match: "^https?:\\/\\/img\\.meituan\\.net\\/(?:adunion|display|midas|bizad|goodsawardpic)\\/"
     location: "http://reject-img/"
-  - match: "^https?:\\/\\/p\\d+\\.meituan\\.net\\/(?:display|mmc|cell)\\/"
-    location: "http://reject-img/"
   - match: "^https?:\\/\\/w\\.meituan\\.net\\/v\\d+\\/mss_\\w+\\/waimai-mach\\/\\d+\\/\\d+\\/pt-im-(?:guider|coupon-card-stateful)"
     location: "http://reject/"
   - match: "^https?:\\/\\/amdc\\.m\\.ele\\.me\\/amdc\\/mobileDispatch"
@@ -459,21 +463,17 @@ url_rewrites:
     location: "http://reject-dict/"
   - match: "^https?:\\/\\/nr-op\\.elemecdn\\.com\\/eleme\\/transformer\\/templates\\/\\w_eleme_home_yolo_popup"
     location: "http://reject/"
-  - match: "^https?:\\/\\/(?:fuss10|cube|nr-op)\\.elemecdn\\.com\\/.+\\.(?:jpeg|jpg)\\?x-oss-process=image\\/resize,m_fill,w_\\d{3,4},h_\\d{3,4}\\/"
-    location: "http://reject/"
-  - match: "^https?:\\/\\/(?:fuss10|cube)\\.elemecdn\\.com\\/.*(?:\\.mp4\\?|\\/w\\/(?:640|750)\\/h\\/\\d{3,4})"
-    location: "http://reject/"
 
 scriptings:
   - http_request:
       name: "shopping.amdc"
-      match: "^https?:\\/\\/amdc\\.m\\.taobao\\.com\\/amdc\\/mobileDispatch$"
-      script_url: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/egern/delivery/js/delivery_clean.js?v=20261209-1"
+      match: "^https?:\\/\\/amdc\\.m\\.(?:taobao|goofish)\\.com\\/amdc\\/mobileDispatch$"
+      script_url: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/egern/delivery/js/delivery_clean.js?v=20261209-2"
       timeout: 10
   - http_response:
       name: "shopping.clean"
-      match: "^https?:\\/\\/(?:api\\.m\\.jd\\.com\\/(?:client\\.action|api)|(?:guide-acs|trade-acs|acs)\\.m\\.taobao\\.com\\/gw\\/mtop\\.|poplayer\\.template\\.alibaba\\.com\\/\\w+\\.json|(?:cn-acs|acs)\\.m\\.cainiao\\.com\\/gw\\/mtop\\.|netflow-mtop\\.cainiao\\.com\\/gw\\/mtop\\.|(?:consumer|app|wx|api|m)\\.fcbox\\.com\\/|api\\.(?:pinduoduo|yangkeduo)\\.com\\/(?:api\\/|search|v\\d+\\/)|(?:wmapi|apimobile|mapi|i)\\.meituan\\.com\\/|wx\\.waimai\\.meituan\\.com\\/(?:weapp|api\\/miniprogram)\\/|waimai-guide\\.ele\\.me\\/)"
-      script_url: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/egern/delivery/js/delivery_clean.js?v=20261209-1"
+      match: "^https?:\\/\\/(?:api\\.m\\.jd\\.com\\/(?:client\\.action|api)|(?:guide-acs|trade-acs|acs)\\.m\\.taobao\\.com\\/gw\\/mtop\\.|poplayer\\.template\\.alibaba\\.com\\/\\w+\\.json|(?:g-)?acs\\.m\\.goofish\\.com\\/gw\\/mtop\\.|(?:cn-acs|acs)\\.m\\.cainiao\\.com\\/gw\\/mtop\\.|netflow-mtop\\.cainiao\\.com\\/gw\\/mtop\\.|(?:consumer|app|wx|api|m)\\.fcbox\\.com\\/|api\\.(?:pinduoduo|yangkeduo)\\.com\\/(?:api\\/|search|v\\d+\\/)|(?:wmapi|apimobile|mapi|i)\\.meituan\\.com\\/|wx\\.waimai\\.meituan\\.com\\/(?:weapp|api\\/miniprogram)\\/|waimai-guide\\.ele\\.me\\/)"
+      script_url: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/egern/delivery/js/delivery_clean.js?v=20261209-2"
       body_required: true
       max_size: 8388608
       timeout: 20
@@ -491,6 +491,9 @@ mitm:
       - "trade-acs.m.taobao.com"
       - "acs.m.taobao.com"
       - "poplayer.template.alibaba.com"
+      - "amdc.m.goofish.com"
+      - "acs.m.goofish.com"
+      - "g-acs.m.goofish.com"
       - "cn-acs.m.cainiao.com"
       - "acs.m.cainiao.com"
       - "netflow-mtop.cainiao.com"
@@ -511,15 +514,10 @@ mitm:
       - "portal-portm.meituan.com"
       - "sqt.meituan.com"
       - "img.meituan.net"
-      - "p0.meituan.net"
-      - "p1.meituan.net"
       - "s3plus.meituan.net"
       - "flowplus.meituan.net"
       - "w.meituan.net"
       - "amdc.m.ele.me"
       - "waimai-guide.ele.me"
       - "g.alicdn.com"
-      - "elemecdn.com"
-      - "fuss10.elemecdn.com"
-      - "cube.elemecdn.com"
       - "nr-op.elemecdn.com"

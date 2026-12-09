@@ -174,7 +174,7 @@ const TARGETS = [
   {
     module: "delivery",
     file: "delivery_clean.js",
-    title: "Shopping Clean — 京东 / 淘宝 / 菜鸟 / 丰巢 / 拼多多 / 美团 / 饿了么清理",
+    title: "Shopping Clean — 京东 / 淘宝 / 闲鱼 / 菜鸟 / 丰巢 / 拼多多 / 美团 / 饿了么清理",
     standalone: "delivery_clean.js",
   },
   {

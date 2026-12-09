@@ -1,5 +1,5 @@
 //=======================================================================================
-// Shopping Clean — 京东 / 淘宝 / 菜鸟 / 丰巢 / 拼多多 / 美团 / 饿了么清理
+// Shopping Clean — 京东 / 淘宝 / 闲鱼 / 菜鸟 / 丰巢 / 拼多多 / 美团 / 饿了么清理
 // 自动生成，请勿直接编辑。源文件在 src/，构建：node scripts/build.js
 //=======================================================================================
 
@@ -154,21 +154,27 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
 }
 
 //=======================================================================================
-// Shopping Clean — 京东、淘宝、菜鸟裹裹、丰巢、拼多多、美团、饿了么去广告与界面净化
+// Shopping Clean — 京东、淘宝、闲鱼、菜鸟裹裹、丰巢、拼多多、美团、饿了么去广告与界面净化
 //
-// 同时支持请求阶段（精准阻断菜鸟 AMDC 调度以防绕过 MITM，不误伤淘宝主站）与响应阶段 JSON/JSONP 清理：
+// 同时支持请求阶段（精准阻断闲鱼/菜鸟 AMDC 调度以防绕过 MITM，不误伤淘宝主站）与响应阶段 JSON/JSONP 清理：
 //   1) 京东 (api.m.jd.com)：
 //      - functionId=start 开屏清空 images & showTimesDaily
 //      - welcomeHome 过滤 floorList 广告/营销楼层、清空 webViewFloorList 下拉二楼与 promotionTabs
 //      - personinfoBusiness 过滤大促/推荐/金融楼层，并深入 basefloorinfo 清弹窗/浮层、userinfo 清 Plus 卡
 //      - deliverLayer / orderTrackBusiness 删物流页寄件横幅 bannerInfo 与 jdDeliveryBanner
 //      - getTabHomeInfo / myOrderInfo / readCustomSurfaceList 删浮窗/广告卡/冗余底栏
-//      - 搜索/猜你喜欢商品流过滤 adIcon / adword / exposalUrl 竞价商品
+//      - 搜索/猜你喜欢商品流过滤 adIcon / exposalUrl 竞价商品
 //   2) 淘宝 / 天猫 (guide-acs / trade-acs / acs.m.taobao.com, poplayer.template.alibaba.com)：
 //      - mtop.taobao.wireless.home.splash.awesome.get 深入 bizData["taobao-splash"].data[] 覆写开屏有效期
 //      - mtop.taobao.cloudvideo.video.query 清空视频开屏缓存与时长
 //      - poplayer.template.alibaba.com 清空弹窗素材并置 enable=false
 //      - 首页 containers / itemsArray 过滤 P4P 直通车广告（兼容 JSON 与 MTOP JSONP）
+//   2.1) 闲鱼 (acs.m.goofish.com / g-acs.m.goofish.com)：
+//      - 请求阶段拦截闲鱼 UA 的 amdc.m.(taobao|goofish).com/amdc/mobileDispatch，迫使走 HTTPS MITM
+//      - 首页信息流 (idlehome.home.nextfresh / newitem.page / community) 过滤 mamaAD / homeMultiBanner 广告卡与顶部横幅
+//      - 搜索结果与激活页 (idlemtopsearch.search / discover / activate) 过滤竞价广告与推广热词（保留搜索历史与联想）
+//      - 同城、关注与详情推荐 (idle.local.home / item.recommend) 剥离 mamaAD / ads 广告卡（保留真实闲置推荐）
+//      - 我的页 (mtop.idle.user.page.my.adapter / item.buy.feeds) 移除弹窗 ability、营销横幅与底部猜你喜欢冗余流
 //   3) 菜鸟裹裹 (cn-acs.m.cainiao.com / acs.m.cainiao.com / netflow-mtop.cainiao.com)：
 //      - 请求阶段拦截 Cainiao4iPhone 的 amdc.m.taobao.com/amdc/mobileDispatch，迫使走标准域名 MITM
 //      - guoguo.nbnetflow.ads.mshow 按真实广告位数字 ID 删除横幅/商品推广
@@ -216,9 +222,9 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
     return;
   }
 
-  // 请求阶段：精准拦截菜鸟裹裹的 AMDC 调度（迫使其回退标准 HTTPS 域名走 MITM），放行淘宝主站避免误杀购物车/下单按钮
+  // 请求阶段：精准拦截闲鱼、菜鸟裹裹的 AMDC 调度（迫使其回退标准 HTTPS 域名走 MITM），放行淘宝主站避免误杀购物车/下单按钮
   if (!res) {
-    if (/amdc\.m\.taobao\.com\/amdc\/mobileDispatch\b/i.test(url)) {
+    if (/amdc\.m\.(?:taobao|goofish)\.com\/amdc\/mobileDispatch\b/i.test(url)) {
       const headers = req.headers || {};
       let ua = "";
       for (const k of Object.keys(headers)) {
@@ -227,7 +233,7 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
           break;
         }
       }
-      if (/Cainiao4iPhone|AMapiPhone/i.test(ua)) {
+      if (/Cainiao4iPhone|AMapiPhone|%E9%97%B2%E9%B1%BC|闲鱼|Fish4iPhone|IdleFish/i.test(ua)) {
         $done({ response: { status: 404, headers: {}, body: "" } });
         return;
       }
@@ -814,6 +820,215 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
               delete d.data[k];
               changed = true;
             }
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 2.1 闲鱼 (acs.m.goofish.com / g-acs.m.goofish.com)
+    // =========================================================================
+    if (/\.goofish\.com/i.test(url)) {
+      const d = isObj(root.data) ? root.data : root;
+
+      const isGoofishAdSection = (sec) => {
+        if (!isObj(sec)) return false;
+        if (isShoppingAdItem(sec)) return true;
+        const tplName = String(sec.template?.name || sec.data?.template?.name || "");
+        const cardEnum = String(sec.template?.cardEnum || sec.data?.template?.cardEnum || "");
+        if (cardEnum === "ads" || /^(?:ad|ads|advert|mama_?ad|cpm_?ad|cpc_?ad)(?:$|[_.-]|[A-Z0-9])/i.test(tplName)) return true;
+        if (/(?:^|[_.-])(?:banner|ad_card|advert|mama_?ad)(?:$|[_.-])/i.test(tplName) && !/kingkong/i.test(tplName)) return true;
+
+        const ct = String(sec.cardType || "");
+        if (/^(?:mamaAD|ads|ad|homeMultiBanner)$/i.test(ct)) return true;
+
+        const bizType = String(sec.cardData?.bizType || sec.data?.bizType || sec.bizType || "");
+        if (/^(?:mamaAD|ad|ads|cpm|cpc|p4p)$/i.test(bizType)) return true;
+
+        const clickArgs = sec.data?.clickParam?.args;
+        if (isObj(clickArgs)) {
+          const argCt = String(clickArgs.cardType || "");
+          const argBt = String(clickArgs.biz_type || clickArgs.bizType || "");
+          if (/^(?:mamaAD|homeMultiBanner|banner|ad|ads|cpm|cpc)$/i.test(argCt)) return true;
+          if (/^(?:mamaAD|ad|ads|cpm|cpc|p4p)$/i.test(argBt) || truthy(clickArgs.is_ad)) return true;
+        }
+
+        const itemMain = sec.data?.item?.main;
+        if (isObj(itemMain)) {
+          const fbBt = String(itemMain.exContent?.dislikeFeedback?.clickParam?.args?.bizType || "");
+          const mainBt = String(itemMain.clickParam?.args?.biz_type || itemMain.clickParam?.args?.bizType || "");
+          if (/^(?:ad|ads|mamaAD|p4p|cpm|cpc)$/i.test(fbBt) || /^(?:ad|ads|mamaAD|p4p|cpm|cpc)$/i.test(mainBt)) {
+            return true;
+          }
+          if (truthy(itemMain.clickParam?.args?.is_ad) || truthy(itemMain.exContent?.isAd)) return true;
+        }
+
+        if (truthy(sec.exContent?.isAd) || truthy(sec.data?.isAd) || nonEmptyObj(sec.data?.adInfo)) return true;
+        return false;
+      };
+
+      // (a) 首页信息流 & 顶部运营位 (idlehome.home.nextfresh / widget.refresh.get / newitem.page / community)
+      if (/mtop\.taobao\.idlehome\.(?:home\.(?:nextfresh|newitem\.page|community)|widget\.refresh\.get)\b/i.test(url) && isObj(d)) {
+        if (blockAds) {
+          filterArray(d, "sections", isGoofishAdSection);
+          filterArray(d, "feedsList", isGoofishAdSection);
+          if (Array.isArray(d.homeTopList) && d.homeTopList.length) {
+            const noAdTop = d.homeTopList.filter((item) => {
+              if (!isObj(item)) return true;
+              const st = String(item.sectionType || "");
+              if (/^(?:banner|ad|ads|mamaAD|float|popup|activityBanner)$/i.test(st)) return false;
+              return !isGoofishAdSection(item);
+            });
+            if (noAdTop.length && noAdTop.length !== d.homeTopList.length) {
+              d.homeTopList = noAdTop;
+              changed = true;
+            }
+          }
+        }
+        if (cleanUi && Array.isArray(d.homeTopList) && d.homeTopList.length > 1) {
+          const kkOnly = d.homeTopList.filter((item) => isObj(item) && item.sectionType === "kingkongDo");
+          if (kkOnly.length && kkOnly.length !== d.homeTopList.length) {
+            d.homeTopList = kkOnly;
+            changed = true;
+          }
+        }
+      }
+
+      // (b) 首页顶部频道栏与氛围图 (idlehome.home.circle.list / magic.home.page.list)
+      if (/mtop\.taobao\.idlehome\.home\.circle\.list\b/i.test(url) && isObj(d)) {
+        if (blockAds) {
+          if (Array.isArray(d.circleList)) {
+            for (const c of d.circleList) {
+              if (isObj(c?.showInfo)) {
+                dropKeys(c.showInfo, ["titleImage", "atmosphereImageUrl", "rightTagImage"]);
+              }
+            }
+          }
+          if (Array.isArray(d.next?.headList)) {
+            for (const h of d.next.headList) {
+              if (isObj(h?.showInfo)) {
+                dropKeys(h.showInfo, ["rightTagImage", "atmosphereImageUrl"]);
+              }
+            }
+          }
+        }
+        if (cleanUi && Array.isArray(d.circleList)) {
+          const kept = d.circleList.filter((c) => !isObj(c) || c.bizCode !== "saveMoney");
+          if (kept.length && kept.length !== d.circleList.length) {
+            d.circleList = kept;
+            changed = true;
+          }
+        }
+      }
+      if (cleanUi && /mtop\.taobao\.idlehome\.magic\.home\.page\.list\b/i.test(url) && isObj(d)) {
+        dropKeys(d, ["topList"]);
+      }
+
+      // (c) 搜索结果、搜索发现与搜索激活页（绝不触碰 suggest 搜索联想，保留历史记录）
+      if (/mtop\.taobao\.idlemtopsearch\.search\b/i.test(url) && !/search\.(?:discover|shade)\b/i.test(url) && isObj(d)) {
+        if (blockAds) {
+          filterArray(d, "resultList", isGoofishAdSection);
+          if (isObj(d.resultPrefixBar) && isGoofishAdSection(d.resultPrefixBar)) {
+            delete d.resultPrefixBar;
+            changed = true;
+          }
+        }
+      }
+      if (/mtop\.taobao\.idlemtopsearch\.search\.discover\b/i.test(url) && isObj(d)) {
+        if (blockAds && Array.isArray(d.resultList)) {
+          const kept = d.resultList.filter(
+            (item) => !isObj(item) || (item.type !== "MarketHotSpot" && !isGoofishAdSection(item))
+          );
+          if (kept.length !== d.resultList.length) {
+            d.resultList = kept;
+            changed = true;
+          }
+        }
+      }
+      if (/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\b/i.test(url) && isObj(d)) {
+        if (blockAds && Array.isArray(d.cardList)) {
+          for (const card of d.cardList) {
+            if (isObj(card?.cardData) && Object.prototype.hasOwnProperty.call(card.cardData, "hotwords")) {
+              delete card.cardData.hotwords;
+              changed = true;
+            }
+          }
+          filterArray(d, "cardList", isGoofishAdSection);
+        }
+      }
+
+      // (d) 同城、关注与商品详情页底部相似推荐（仅剥离 mamaAD 等广告卡，保留真实闲置商品推荐）
+      if (/mtop\.taobao\.idle\.(?:local\.(?:home|flow\.plat\.section)|fun\.follow\.feed\.list|item\.recommend)/i.test(url) && isObj(d)) {
+        if (blockAds) {
+          filterArray(d, "sections", isGoofishAdSection);
+          filterArray(d, "cardList", isGoofishAdSection);
+          filterArray(d, "items", isGoofishAdSection);
+          if (isObj(d.data)) {
+            filterArray(d.data, "components", isGoofishAdSection);
+            filterArray(d.data, "sections", isGoofishAdSection);
+          }
+        }
+      }
+
+      // (e) 「我的」页面 (mtop.idle.user.page.my.adapter & idle.item.buy.feeds)
+      if (/mtop\.idle\.user\.page\.my\.adapter\b/i.test(url) && isObj(d)) {
+        if (blockAds) {
+          dropKeys(d, ["ability"]);
+          if (isObj(d.container)) {
+            filterArray(d.container, "sections", isGoofishAdSection);
+          }
+        }
+        if (cleanUi && Array.isArray(d.container?.sections)) {
+          const sections = d.container.sections;
+          const CORE_MY_TPL_RE = /^my_fy\d+_(?:header|user_info|trade|appraise|tools)$/i;
+          const CLUTTER_TOKEN_RE =
+            /(?:^|[_.-])(?:banner|ads?|advert|mama_?ad|borrow|loan|finance|game|activity|welfare|marketing|coin)(?:$|[_.-])/i;
+          const hasStandardMyTpl = sections.some((s) => CORE_MY_TPL_RE.test(String(s?.template?.name || "")));
+          const kept = [];
+          for (const sec of sections) {
+            if (!isObj(sec)) {
+              kept.push(sec);
+              continue;
+            }
+            const tpl = String(sec.template?.name || "");
+            const biz = String(sec.sectionBizCode || "");
+            const isCoreMy = CORE_MY_TPL_RE.test(tpl);
+            if (!isCoreMy) {
+              if (hasStandardMyTpl && /^my_fy\d+_/i.test(tpl)) {
+                changed = true;
+                continue;
+              }
+              if (CLUTTER_TOKEN_RE.test(biz) || CLUTTER_TOKEN_RE.test(tpl)) {
+                changed = true;
+                continue;
+              }
+            }
+            if (isObj(sec.item?.level?.exContent) && Object.prototype.hasOwnProperty.call(sec.item.level.exContent, "tips")) {
+              delete sec.item.level;
+              changed = true;
+            }
+            kept.push(sec);
+          }
+          if (kept.length && kept.length !== sections.length) {
+            d.container.sections = kept;
+          }
+        }
+      }
+      if (/mtop\.taobao\.idle\.item\.buy\.feeds\b/i.test(url) && isObj(d)) {
+        if (cleanUi) {
+          clearSlot(d, "sections");
+        } else if (blockAds) {
+          filterArray(d, "sections", isGoofishAdSection, true);
+        }
+      }
+
+      // (f) 通用闲鱼浮层与广告列表兜底清理
+      if (blockAds) {
+        for (const holder of [root, d, isObj(d.data) ? d.data : null, isObj(d.container) ? d.container : null]) {
+          if (!isObj(holder)) continue;
+          dropKeys(holder, ["float_ad", "popup_ad", "banner_ad", "splash_ad", "poplayer", "popLayer", "floatLayer", "adInfo", "adList", "ads", "homePopup"]);
+          for (const listKey of ["sections", "feedsList", "cardList", "items", "list"]) {
+            filterArray(holder, listKey, isGoofishAdSection);
           }
         }
       }
