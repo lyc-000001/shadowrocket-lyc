@@ -674,15 +674,15 @@
     }
   }
 
-  // 搜索联想里的营销词条。
+  // 搜索联想里的营销词条（保留无 task_tag 的普通地点联想，且绝不把联想列表整页清空）。
   if (/\/ws\/shield\/search_business\/process\/middleLayer\/sug/.test(url)) {
     const tipList = root.data && root.data.tip_list;
     if (Array.isArray(tipList)) {
       const kept = tipList.filter((item) => {
         const tag = item && item.tip && item.tip.task_tag;
-        return tag === "common_content_general" || tag === "sp";
+        return !tag || tag === "common_content_general" || tag === "sp";
       });
-      if (kept.length !== tipList.length) {
+      if (kept.length > 0 && kept.length !== tipList.length) {
         root.data.tip_list = kept;
         changed = true;
       }

@@ -100,7 +100,7 @@ scriptings:
   - http_response:
       name: "amap.clean"
       match: "^https?:\\/\\/.*\\.amap\\.com\\/(?:v1\\/ai_rec\\/home_explore|ws\\/valueadded\\/alimama\\/splash_screen|ws\\/faas\\/amap-navigation\\/(?:main-page|usr-profile-fc\\/homeV2)|ws\\/shield\\/dsp\\/profile\\/index\\/node|ws\\/shield\\/search\\/new_hotword|ws\\/promotion-web\\/resource|ws\\/msgbox\\/pull|ws\\/message\\/notice\\/list|ws\\/shield\\/frogserver\\/aocs|ws\\/boss\\/car\\/order\\/content_info|ws\\/amap\\/hitch\\/passenger\\/content_info|ws\\/shield\\/scene\\/recommend|ws\\/shield\\/search_business\\/process\\/middleLayer\\/sug|ws\\/c3frontend\\/af-search\\/search|ws\\/amc\\/server\\/conv\\/raise_list|ws\\/smartui\\/near_recommend|ws\\/opc\\/tools\\/list|ws\\/shield\\/search\\/nearbyrec_smart)"
-      script_url: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/egern/amap/js/amap_clean.js?v=20261113-10"
+      script_url: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/egern/amap/js/amap_clean.js?v=20261209-1"
       body_required: true
       max_size: 8388608
       timeout: 20

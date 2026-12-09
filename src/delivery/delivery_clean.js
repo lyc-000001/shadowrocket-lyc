@@ -240,8 +240,6 @@
 
     if (
       nonEmptyStr(item.adIcon) ||
-      nonEmptyStr(item.adword) ||
-      nonEmptyStr(item.extension_id) ||
       nonEmptyStr(item.ad_click_url) ||
       nonEmptyStr(item.exposalUrl) ||
       (nonEmptyStr(item.clickUrl) && truthy(item.isJdAd))

@@ -468,12 +468,12 @@ scriptings:
   - http_request:
       name: "shopping.amdc"
       match: "^https?:\\/\\/amdc\\.m\\.taobao\\.com\\/amdc\\/mobileDispatch$"
-      script_url: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/egern/delivery/js/delivery_clean.js?v=20261124-1"
+      script_url: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/egern/delivery/js/delivery_clean.js?v=20261209-1"
       timeout: 10
   - http_response:
       name: "shopping.clean"
       match: "^https?:\\/\\/(?:api\\.m\\.jd\\.com\\/(?:client\\.action|api)|(?:guide-acs|trade-acs|acs)\\.m\\.taobao\\.com\\/gw\\/mtop\\.|poplayer\\.template\\.alibaba\\.com\\/\\w+\\.json|(?:cn-acs|acs)\\.m\\.cainiao\\.com\\/gw\\/mtop\\.|netflow-mtop\\.cainiao\\.com\\/gw\\/mtop\\.|(?:consumer|app|wx|api|m)\\.fcbox\\.com\\/|api\\.(?:pinduoduo|yangkeduo)\\.com\\/(?:api\\/|search|v\\d+\\/)|(?:wmapi|apimobile|mapi|i)\\.meituan\\.com\\/|wx\\.waimai\\.meituan\\.com\\/(?:weapp|api\\/miniprogram)\\/|waimai-guide\\.ele\\.me\\/)"
-      script_url: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/egern/delivery/js/delivery_clean.js?v=20261124-1"
+      script_url: "https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/egern/delivery/js/delivery_clean.js?v=20261209-1"
       body_required: true
       max_size: 8388608
       timeout: 20

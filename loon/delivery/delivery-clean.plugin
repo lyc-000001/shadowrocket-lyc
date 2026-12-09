@@ -24,7 +24,7 @@ AND, ((DOMAIN-SUFFIX, meituan.com), (PROTOCOL, QUIC)), REJECT
 AND, ((DOMAIN-SUFFIX, meituan.net), (PROTOCOL, QUIC)), REJECT
 AND, ((DOMAIN-SUFFIX, sankuai.com), (PROTOCOL, QUIC)), REJECT
 AND, ((DOMAIN-SUFFIX, ele.me), (PROTOCOL, QUIC)), REJECT
-AND, ((DOMAIN-SUFFIX, elemecdn.com), (PROTOCOL, QUIC)), REJECT
+AND, ((DOMAIN-SUFFIX), (PROTOCOL, QUIC)), REJECT
 
 # ---------- HTTPDNS 阻断（防止大厂 App 拿 IP 直连绕过 MITM） ----------
 # 京东 HTTPDNS
@@ -59,24 +59,11 @@ DOMAIN-SUFFIX, ads-union.jd.com, REJECT
 DOMAIN-SUFFIX, jzt.jd.com, REJECT
 DOMAIN-SUFFIX, addata.jd.com, REJECT
 DOMAIN-SUFFIX, x.jd.com, REJECT
-DOMAIN-SUFFIX, cc.m.jd.com, REJECT
-DOMAIN-SUFFIX, knicks.jd.com, REJECT
-DOMAIN-SUFFIX, mars.jd.com, REJECT
-DOMAIN-SUFFIX, orbit.jd.com, REJECT
-DOMAIN-SUFFIX, du.jd.com, REJECT
 DOMAIN-SUFFIX, jddebug.com, REJECT
-DOMAIN-SUFFIX, policy.jd.com, REJECT
-DOMAIN-SUFFIX, kepler.jd.com, REJECT
-DOMAIN-SUFFIX, keplerapi.jd.com, REJECT
-DOMAIN-SUFFIX, mapi.m.jd.com, REJECT
 DOMAIN, ad.3.cn, REJECT
 DOMAIN, cm.jd.com, REJECT
 DOMAIN, dgstatic.jd.com, REJECT
 DOMAIN, im-x.jd.com, REJECT
-DOMAIN, janapi.jd.com, REJECT
-DOMAIN, mercury.jd.com, REJECT
-DOMAIN, saturn.jd.com, REJECT
-DOMAIN, uranus.jd.com, REJECT
 DOMAIN, xlog.jd.com, REJECT
 
 # ---------- 淘宝 / 天猫 / 菜鸟裹裹 / 阿里妈妈广告与统计域名 ----------
@@ -85,7 +72,6 @@ DOMAIN-SUFFIX, tanx.com, REJECT
 DOMAIN-SUFFIX, alimama.com, REJECT
 DOMAIN-SUFFIX, simba.taobao.com, REJECT
 DOMAIN-SUFFIX, re.taobao.com, REJECT
-DOMAIN-SUFFIX, agoodm.m.taobao.com, REJECT
 DOMAIN-SUFFIX, adashx.m.taobao.com, REJECT
 DOMAIN-SUFFIX, h-adashx.ut.taobao.com, REJECT
 DOMAIN-SUFFIX, v6-adashx.ut.taobao.com, REJECT
@@ -103,7 +89,6 @@ DOMAIN-SUFFIX, track.fcbox.com, REJECT
 DOMAIN-SUFFIX, t-dsp.pinduoduo.com, REJECT
 DOMAIN-SUFFIX, th.pinduoduo.com, REJECT
 DOMAIN-SUFFIX, ta.pinduoduo.com, REJECT
-DOMAIN-SUFFIX, meta.pinduoduo.com, REJECT
 DOMAIN-SUFFIX, log.pinduoduo.com, REJECT
 DOMAIN-SUFFIX, m-ad.pinduoduo.com, REJECT
 
@@ -125,9 +110,7 @@ DOMAIN-SUFFIX, adashx.ut.ele.me, REJECT
 DOMAIN-SUFFIX, h-adashx.ut.ele.me, REJECT
 DOMAIN-SUFFIX, v6-adashx.ut.ele.me, REJECT
 DOMAIN-SUFFIX, app-monitor.ele.me, REJECT
-DOMAIN-SUFFIX, client-api.ele.me, REJECT
 DOMAIN-SUFFIX, grand.ele.me, REJECT
-DOMAIN-SUFFIX, mobile-pubt.ele.me, REJECT
 DOMAIN-SUFFIX, newton-api.ele.me, REJECT
 DOMAIN, ad.ele.me, REJECT
 DOMAIN, log.ele.me, REJECT
@@ -160,14 +143,13 @@ request if ${url} ~= /^https?:\/\/mobile\.yangkeduo\.com\/layer\/app_upgrade_pop
 
 # 美团 / 美团外卖：开屏、弹窗接口与广告素材 CDN
 request if ${url} ~= /^https?:\/\/wmapi\.meituan\.com\/api\/v\d+\/(?:ad|loadInfo|startpicture|openscreen)(?:[/?]|$)/ then reject_dict(200)
-request if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/(?:group\/v\d+\/(?:ad|recommend\/unity\/recommends)|abtest\/v\d+\/ad|appupdate)/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/apimobile\.meituan\.com\/(?:group\/v\d+\/ad|abtest\/v\d+\/ad)/ then reject_dict(200)
 request if ${url} ~= /^https?:\/\/mapi\.meituan\.com\/(?:launch\/v\d+\/ad|v\d+\/ad)(?:[/?]|$)/ then reject_dict(200)
 request if ${url} ~= /^https?:\/\/rms\.meituan\.com\/diancan\/api\/queryAdBoard/ then reject_dict(200)
 request if ${url} ~= /^https?:\/\/portal-portm\.meituan\.com\/horn_ios/ then reject_dict(200)
 request if ${url} ~= /^https?:\/\/sqt\.meituan\.com\/s\/gateway\/mweb\/api\/marketingResource\/show/ then reject(404)
 request if ${url} ~= /^https?:\/\/(?:s3plus|flowplus)\.meituan\.net\/v\d+\/[^/]+\/(?:linglong\/|brandcpt|waimai-alita\/|goku\/(?:lottie|lucency))/ then reject_img(200)
 request if ${url} ~= /^https?:\/\/img\.meituan\.net\/(?:adunion|display|midas|bizad|goodsawardpic)\// then reject_img(200)
-request if ${url} ~= /^https?:\/\/p\d+\.meituan\.net\/(?:display|mmc|cell)\// then reject_img(200)
 request if ${url} ~= /^https?:\/\/w\.meituan\.net\/v\d+\/mss_\w+\/waimai-mach\/\d+\/\d+\/pt-im-(?:guider|coupon-card-stateful)/ then reject(404)
 
 # 饿了么：AMDC 调度、广告接口与开屏图片/视频 CDN
@@ -175,15 +157,13 @@ request if ${url} ~= /^https?:\/\/amdc\.m\.ele\.me\/amdc\/mobileDispatch/ then r
 request if ${url} ~= /^https?:\/\/waimai-guide\.ele\.me\/h5\/mtop\.alsc\.waimai\.ad\./ then reject_dict(200)
 request if ${url} ~= /^https?:\/\/g\.alicdn\.com\/TBTakeout\/et-store\/[\d.]+\/weex\/store-brand-popup/ then reject_dict(200)
 request if ${url} ~= /^https?:\/\/nr-op\.elemecdn\.com\/eleme\/transformer\/templates\/\w_eleme_home_yolo_popup/ then reject(404)
-request if ${url} ~= /^https?:\/\/(?:fuss10|cube|nr-op)\.elemecdn\.com\/.+\.(?:jpeg|jpg)\?x-oss-process=image\/resize,m_fill,w_\d{3,4},h_\d{3,4}\// then reject(404)
-request if ${url} ~= /^https?:\/\/(?:fuss10|cube)\.elemecdn\.com\/.*(?:\.mp4\?|\/w\/(?:640|750)\/h\/\d{3,4})/ then reject(404)
 
 [Script]
 # 仅针对菜鸟 UA 阻断 amdc.m.taobao.com 调度，避免影响淘宝主站
-request if ${url} ~= /^https?:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch$/ then script("https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/loon/delivery/js/delivery_clean.js?v=20261124-1", {${block_ads}, ${clean_ui}}) with tag="Shopping Clean AMDC", timeout=10
+request if ${url} ~= /^https?:\/\/amdc\.m\.taobao\.com\/amdc\/mobileDispatch$/ then script("https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/loon/delivery/js/delivery_clean.js?v=20261209-1", {${block_ads}, ${clean_ui}}) with tag="Shopping Clean AMDC", timeout=10
 # 响应清洗（京东、淘宝/poplayer、菜鸟 cn-acs、丰巢 consumer、拼多多、美团、饿了么）
-response if ${url} ~= /^https?:\/\/(?:api\.m\.jd\.com\/(?:client\.action|api)|(?:guide-acs|trade-acs|acs)\.m\.taobao\.com\/gw\/mtop\.|poplayer\.template\.alibaba\.com\/\w+\.json|(?:cn-acs|acs)\.m\.cainiao\.com\/gw\/mtop\.|netflow-mtop\.cainiao\.com\/gw\/mtop\.|(?:consumer|app|wx|api|m)\.fcbox\.com\/|api\.(?:pinduoduo|yangkeduo)\.com\/(?:api\/|search|v\d+\/)|(?:wmapi|apimobile|mapi|i)\.meituan\.com\/|wx\.waimai\.meituan\.com\/(?:weapp|api\/miniprogram)\/|waimai-guide\.ele\.me\/)/ then script("https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/loon/delivery/js/delivery_clean.js?v=20261124-1", {${block_ads}, ${clean_ui}}) with requires_body=true, tag="Shopping Clean", timeout=20
+response if ${url} ~= /^https?:\/\/(?:api\.m\.jd\.com\/(?:client\.action|api)|(?:guide-acs|trade-acs|acs)\.m\.taobao\.com\/gw\/mtop\.|poplayer\.template\.alibaba\.com\/\w+\.json|(?:cn-acs|acs)\.m\.cainiao\.com\/gw\/mtop\.|netflow-mtop\.cainiao\.com\/gw\/mtop\.|(?:consumer|app|wx|api|m)\.fcbox\.com\/|api\.(?:pinduoduo|yangkeduo)\.com\/(?:api\/|search|v\d+\/)|(?:wmapi|apimobile|mapi|i)\.meituan\.com\/|wx\.waimai\.meituan\.com\/(?:weapp|api\/miniprogram)\/|waimai-guide\.ele\.me\/)/ then script("https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/loon/delivery/js/delivery_clean.js?v=20261209-1", {${block_ads}, ${clean_ui}}) with requires_body=true, tag="Shopping Clean", timeout=20
 
 [MitM]
-hostname = api.m.jd.com, api.smart.jd.com, homepage-gw.jd.com, storage.360buyimg.com, storage.jd.com, amdc.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, acs.m.taobao.com, poplayer.template.alibaba.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, netflow-mtop.cainiao.com, consumer.fcbox.com, app.fcbox.com, wx.fcbox.com, api.fcbox.com, m.fcbox.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, wmapi.meituan.com, apimobile.meituan.com, mapi.meituan.com, i.meituan.com, rms.meituan.com, wx.waimai.meituan.com, portal-portm.meituan.com, sqt.meituan.com, img.meituan.net, p0.meituan.net, p1.meituan.net, s3plus.meituan.net, flowplus.meituan.net, w.meituan.net, amdc.m.ele.me, waimai-guide.ele.me, g.alicdn.com, elemecdn.com, fuss10.elemecdn.com, cube.elemecdn.com, nr-op.elemecdn.com
+hostname = api.m.jd.com, api.smart.jd.com, homepage-gw.jd.com, storage.360buyimg.com, storage.jd.com, amdc.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, acs.m.taobao.com, poplayer.template.alibaba.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, netflow-mtop.cainiao.com, consumer.fcbox.com, app.fcbox.com, wx.fcbox.com, api.fcbox.com, m.fcbox.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, wmapi.meituan.com, apimobile.meituan.com, mapi.meituan.com, i.meituan.com, rms.meituan.com, wx.waimai.meituan.com, portal-portm.meituan.com, sqt.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net, w.meituan.net, amdc.m.ele.me, waimai-guide.ele.me, g.alicdn.com, nr-op.elemecdn.com
 h2 = true

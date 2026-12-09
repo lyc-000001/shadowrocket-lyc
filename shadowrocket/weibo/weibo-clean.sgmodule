@@ -23,13 +23,9 @@ DOMAIN,adstrategy.biz.weibo.com,REJECT
 DOMAIN,alitui.weibo.com,REJECT
 DOMAIN,biz.weibo.com,REJECT
 DOMAIN,tui.weibo.com,REJECT
-DOMAIN,dp.im.weibo.cn,REJECT
 DOMAIN,game.weibo.cn,REJECT
 DOMAIN,game.weibo.com,REJECT
-DOMAIN,gw5.push.mcp.weibo.cn,REJECT
-DOMAIN,gw6.push.mcp.weibo.cn,REJECT
 DOMAIN,logmix.sina.cn,REJECT
-DOMAIN,pay.sc.weibo.com,REJECT
 DOMAIN,promote.biz.weibo.cn,REJECT
 DOMAIN,sdkclick.mobile.sina.cn,REJECT
 DOMAIN,trends.mobile.sina.cn,REJECT
