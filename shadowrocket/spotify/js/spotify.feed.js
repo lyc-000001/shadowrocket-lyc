@@ -779,10 +779,30 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
   // 过滤首页 / 搜索 / 滚动页响应里的赞助内容。所有函数在结构异常时返回 null，
   // 调用方随即原样放行。
 
-  const HOME_AD_NAME = /\|(?:brand-ad|hpto|[a-z0-9-]*-ad)$/;
+  const HOME_AD_NAME = /\|(?:brand-ad|hpto|marquee|showcase|sponsored(?:-recommendation)?|[a-z0-9-]*-ad)$/i;
   const HOME_AD_FIELDS = new Set([20, 21]);
+  const AET_HOST_BYTES = WIRE_TEXT.encode("aet.spotify.com");
+  const ADEVENT_HOST_BYTES = WIRE_TEXT.encode("adeventtracker.spotify.com");
 
-  // 只读前两个字段（字段 1 名称、第 2 个字段号），不解析整块几百 KB 的 section。
+  function findByteSeq(buffer, needle) {
+    if (!buffer || !needle || buffer.length < needle.length) return false;
+    const firstByte = needle[0];
+    const last = buffer.length - needle.length;
+    for (let i = buffer.indexOf(firstByte); i >= 0 && i <= last; i = buffer.indexOf(firstByte, i + 1)) {
+      let j = 1;
+      while (j < needle.length && buffer[i + j] === needle[j]) j += 1;
+      if (j === needle.length) return true;
+    }
+    return false;
+  }
+
+  // 新版首页 / 搜索页的「Sponsored recommendation」赞助推荐模块走常规内容字段（如 field 7），
+  // section 名称也不带 -ad 后缀，唯一特征是内嵌 aet.spotify.com / adeventtracker.spotify.com 曝光追踪 URL。
+  function hasAdTrackerBytes(buffer) {
+    return findByteSeq(buffer, AET_HOST_BYTES) || findByteSeq(buffer, ADEVENT_HOST_BYTES);
+  }
+
+  // 只读前两个字段（字段 1 名称或嵌套标识包装消息、第 2 个字段号），不解析整块几百 KB 的 section。
   function describeHomeSection(section) {
     const state = { i: 0 };
     const total = section.length;
@@ -791,7 +811,26 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
     if (tag1 < 0 || (tag1 >>> 3) !== 1 || (tag1 & 7) !== 2) return null;
     const len1 = readCount(section, state);
     if (len1 < 0 || len1 > total - state.i) return null;
-    const name = wireDecodeText(section.subarray(state.i, state.i + len1));
+    const firstSlice = section.subarray(state.i, state.i + len1);
+    let name = null;
+    // 2026-12 起部分 casita/v1/home 响应将 section.field[1] 改为嵌套消息 { 1: "spotify:section:<id>|brand-ad", 2: ... }
+    if (firstSlice.length > 2 && firstSlice[0] === 0x0a) {
+      try {
+        const innerState = { i: 1 };
+        const innerLen = readCount(firstSlice, innerState);
+        if (innerLen > 0 && innerLen <= firstSlice.length - innerState.i) {
+          const innerName = wireDecodeText(firstSlice.subarray(innerState.i, innerState.i + innerLen));
+          if (innerName !== null && innerName.indexOf("spotify:section:") === 0) {
+            name = innerName;
+          }
+        }
+      } catch (e) {
+        name = null;
+      }
+    }
+    if (name === null) {
+      name = wireDecodeText(firstSlice);
+    }
     if (name === null) return null;
     state.i += len1;
     let contentField = -1;
@@ -828,7 +867,7 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
         } catch (e) {
           info = null;
         }
-        if (isHomeAd(info)) {
+        if (isHomeAd(info) || (section.no === 1 && hasAdTrackerBytes(section.data))) {
           removed++;
           continue;
         }
@@ -921,8 +960,43 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
   // patchScroll 里和补歌词 section 一起做，只遍历一次。
   // 服务端在歌词查询完成后传入 trackId / wantCard；客户端则由 feed/entry.js 在
   // 预热歌词缓存后传入。默认只删广告。
+  const SCROLL_AD_FIELD = 30;
+  const SCROLL_AD_MAX_DEPTH = 3;
+
+  function renameScrollAdField(buffer, depth) {
+    let fields;
+    try {
+      fields = wireParseFields(buffer);
+    } catch (e) {
+      return null;
+    }
+    let changed = false;
+    const parts = [];
+    for (const field of fields) {
+      if (field.wire === 2) {
+        if (field.no === SCROLL_AD_FIELD) {
+          parts.push(wireEncodeField(1000, 2, field.data));
+          changed = true;
+          continue;
+        }
+        if (depth < SCROLL_AD_MAX_DEPTH && field.data.length > 4) {
+          const inner = renameScrollAdField(field.data, depth + 1);
+          if (inner) {
+            parts.push(wireEncodeField(field.no, 2, inner));
+            changed = true;
+            continue;
+          }
+        }
+      }
+      parts.push(field.raw);
+    }
+    return changed ? wireConcat(parts) : null;
+  }
+
   function hideScrollAds(buffer, trackId, wantCard) {
-    return patchScroll(buffer, trackId || "", true, !!wantCard);
+    const patched = patchScroll(buffer, trackId || "", true, !!wantCard);
+    if (patched) return patched;
+    return renameScrollAdField(buffer, 0);
   }
 
   // feed 脚本在 lyrics.js 之前执行：开启辅助模式（只暴露缓存查询、补卡判断与
@@ -4594,6 +4668,9 @@ const SPOTIFY_HAN_VARIANTS = (() => {
         });
       } catch (e) {
         return null;
+      }
+      if (!ad && wantAds && typeof hasAdTrackerBytes === "function" && hasAdTrackerBytes(section.data)) {
+        ad = true;
       }
       if (ad || hasTrack || hasSectionId) recognized += 1;
       // 只有非广告的歌词 section 才算已有歌词卡，避免赞助卡误抑制补卡。

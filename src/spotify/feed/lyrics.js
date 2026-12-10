@@ -151,6 +151,9 @@
       } catch (e) {
         return null;
       }
+      if (!ad && wantAds && typeof hasAdTrackerBytes === "function" && hasAdTrackerBytes(section.data)) {
+        ad = true;
+      }
       if (ad || hasTrack || hasSectionId) recognized += 1;
       // 只有非广告的歌词 section 才算已有歌词卡，避免赞助卡误抑制补卡。
       if (!ad && hasTrack && hasSectionId) hasLyrics = true;

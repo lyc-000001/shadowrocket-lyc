@@ -422,6 +422,30 @@ test("home feed without an ad section is left untouched", () => {
   assert.equal(patcher.stripHomeAds(input), null);
 });
 
+test("home & browse drop nested brand-ad wrapper and aet.spotify.com sponsored cards", () => {
+  const wrappedBrandAd = concat([
+    bytes(1, concat([str(1, "spotify:section:1|brand-ad"), bytes(2, Uint8Array.from([0xff, 0xfe]))])),
+    bytes(2, Uint8Array.from([1])),
+  ]);
+  const aetSponsored = concat([
+    str(1, "spotify:section:0JQ5DAqbMKFz6FAsUtgAab"),
+    bytes(7, str(3, "https://aet.spotify.com/v3/events?type=viewed")),
+  ]);
+  const normal = section("3|recently-played", 2, Uint8Array.from([3]));
+  const input = bytes(1, concat([bytes(1, wrappedBrandAd), bytes(1, aetSponsored), bytes(1, normal)]));
+
+  const homePatched = patcher.stripHomeAds(input);
+  assert.ok(homePatched);
+  const homeText = decoder.decode(homePatched);
+  assert.equal(homeText.includes("brand-ad"), false);
+  assert.equal(homeText.includes("aet.spotify.com"), false);
+  assert.ok(homeText.includes("recently-played"));
+
+  const browsePatched = patcher.hideBrowseAds(input);
+  assert.ok(browsePatched);
+  assert.equal(decoder.decode(browsePatched).includes("aet.spotify.com"), false);
+});
+
 test("browse hides an oversized sponsored field by renumbering it", () => {
   const sponsored = new Uint8Array(13000).fill(7);
   const input = concat([
