@@ -55,4 +55,4 @@ request if ${url} ~= /^https?:\/\/.*\.amap\.com\/(?:v1\/ai_rec\/home_explore|ws\
 response if ${url} ~= /^https?:\/\/.*\.amap\.com\/(?:v1\/ai_rec\/home_explore|ws\/valueadded\/alimama\/splash_screen|ws\/faas\/amap-navigation\/(?:main-page|usr-profile-fc\/homeV2)|ws\/shield\/dsp\/profile\/index\/node|ws\/shield\/search\/new_hotword|ws\/promotion-web\/resource|ws\/msgbox\/pull|ws\/message\/notice\/list|ws\/shield\/frogserver\/aocs|ws\/boss\/car\/order\/content_info|ws\/amap\/hitch\/passenger\/content_info|ws\/shield\/scene\/recommend|ws\/shield\/search_business\/process\/middleLayer\/sug|ws\/c3frontend\/af-search\/search|ws\/amc\/server\/conv\/raise_list|ws\/smartui\/near_recommend|ws\/opc\/tools\/list|ws\/shield\/search\/nearbyrec_smart)/ then script("https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/loon/amap/js/amap_clean.js?v=20261209-1") with requires_body=true, tag="AMap Clean", timeout=20
 
 [MITM]
-hostname = *.amap.com
+hostname = m5.amap.com, m5-x.amap.com, dualstack-m5.amap.com, v6-m5.amap.com, optimus-ads.amap.com, aget.amap.com

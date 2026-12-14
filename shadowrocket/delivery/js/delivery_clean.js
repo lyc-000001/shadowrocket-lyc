@@ -463,20 +463,28 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
     "noticeFloor",
     "recommendfloor",
   ]);
-  const JD_WELCOME_TYPE_INCLUDE = new Set([
-    "topTab",
-    "searchC",
-    "dynamicIcon",
-    "locPermission",
-    "login",
-    "hybrid",
-    "recommend",
+  const JD_HOME_AD_TYPES = new Set([
+    "bottomXview",
+    "float",
+    "photoCeiling",
+    "ruleFloat",
+    "searchIcon",
+    "topRotate",
+    "tabBarAtmosphere",
   ]);
   const JD_CUSTOM_SURFACE_KEEP = new Set(["index", "messagenew", "cart", "home"]);
 
-  const isJdFloorAd = (floor) => {
+  const isJdAdWare = (item) => {
+    if (!isObj(item)) return false;
+    if (truthy(item.isJdAd) || truthy(item.is_ad) || truthy(item.isAd) || truthy(item.ad_mark)) return true;
+    if (nonEmptyStr(item.exposalUrl) || nonEmptyStr(item.adIcon) || nonEmptyStr(item.ad_click_url)) return true;
+    return false;
+  };
+
+  const isJdFloorAd = (floor, allowFinanceClean = false) => {
     if (!isObj(floor)) return false;
-    if (blockAds && isShoppingAdItem(floor)) return true;
+    if (blockAds && JD_HOME_AD_TYPES.has(floor.type)) return true;
+    if (blockAds && (truthy(floor.is_ad) || truthy(floor.isAd) || truthy(floor.isJdAd))) return true;
     const identity = [
       floor.mId,
       floor.bId,
@@ -490,23 +498,28 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
       .filter((x) => typeof x === "string")
       .join(" ");
     if (blockAds && JD_AD_FLOOR_RE.test(identity)) return true;
-    if (cleanUi && JD_FINANCE_FLOOR_RE.test(identity)) return true;
+    if (cleanUi && allowFinanceClean && JD_FINANCE_FLOOR_RE.test(identity)) return true;
     return false;
   };
 
-  const cleanJdPersonFloors = (floors) => {
+  const cleanJdPersonFloors = (floors, isPersonPage = false) => {
     if (!Array.isArray(floors) || !floors.length) return floors;
+    const DROP_BANNER_MIDS = new Set(["banner", "jdDeliveryBanner", "bannerFloor", "bpDynamicFloor", "plusFloor"]);
     const out = [];
     for (const floor of floors) {
       if (!isObj(floor)) {
         out.push(floor);
         continue;
       }
-      if (isJdFloorAd(floor)) {
+      if (blockAds && DROP_BANNER_MIDS.has(floor.mId)) {
         changed = true;
         continue;
       }
-      if (cleanUi && JD_PERSON_MID_EXCLUDE.has(floor.mId)) {
+      if (isJdFloorAd(floor, isPersonPage)) {
+        changed = true;
+        continue;
+      }
+      if (cleanUi && isPersonPage && JD_PERSON_MID_EXCLUDE.has(floor.mId)) {
         changed = true;
         continue;
       }
@@ -520,7 +533,7 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
         dropKeys(floor.data, ["newPlusBlackCard"]);
       }
       if (Array.isArray(floor.subFloors)) {
-        filterArray(floor, "subFloors", isJdFloorAd);
+        filterArray(floor, "subFloors", (sub) => isJdFloorAd(sub, isPersonPage));
       }
       out.push(floor);
     }
@@ -541,10 +554,13 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
           ? decodeURIComponent(bodyFnMatch[1])
           : "";
 
-      // (a) 开屏与启动图 (functionId=start / home_launchConfig / getLoadingLinks)
-      if (blockAds && (/^(?:start|home_launchConfig|splash|getLoadingLinks)/i.test(fn) || Array.isArray(root.images))) {
-        if (root.showTimesDaily) {
-          root.showTimesDaily = 0;
+      // (a) 开屏与启动图：严禁仅凭裸 root.images 触发（商品详情/评价同样带 images 数组）
+      const isJdSplash =
+        /^(?:start|startup|getSplash|home_launchConfig|splash|getLoadingLinks)$/i.test(fn) ||
+        (Array.isArray(root.images) && Object.prototype.hasOwnProperty.call(root, "showTimesDaily"));
+      if (blockAds && isJdSplash) {
+        if (Object.prototype.hasOwnProperty.call(root, "showTimesDaily") && Number(root.showTimesDaily) !== 0) {
+          root.showTimesDaily = typeof root.showTimesDaily === "string" ? "0" : 0;
           changed = true;
         }
         for (const holder of [root, root.data]) {
@@ -558,21 +574,29 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
         }
       }
 
-      // (b) 京东首页 (welcomeHome)：清二楼 webViewFloorList、顶部推广 promotionTabs、广告楼层
+      // (a2) serverConfig：软关闭京东内置 HTTPDNS 开关，避免强拦 dns.jd.com 导致商品/图片域名解析卡死
+      if (blockAds) {
+        for (const holder of [root, root.data]) {
+          if (!isObj(holder)) continue;
+          const monitors = [
+            [holder.JDMessage?.socketmonitor, "isSocketEstablishedAhead"],
+            [holder.JDMessage?.socketmonitor, "isSocketReport"],
+            [holder.JDHttpToolKit?.httpdns, "httpdns"],
+          ];
+          for (const [obj, key] of monitors) {
+            if (isObj(obj) && Object.prototype.hasOwnProperty.call(obj, key) && Number(obj[key]) !== 0) {
+              obj[key] = typeof obj[key] === "string" ? "0" : 0;
+              changed = true;
+            }
+          }
+        }
+      }
+
+      // (b) 京东首页 (welcomeHome)：仅按黑名单清二楼 webViewFloorList、顶部推广 promotionTabs 与浮层广告，绝不白名单误杀商品流楼层
       if (/^welcomeHome$/i.test(fn) || Array.isArray(root.webViewFloorList) || root.promotionTabs !== undefined) {
         if (blockAds) {
           clearSlot(root, "webViewFloorList");
           dropKeys(root, ["promotionTabs"]);
-        }
-        if (cleanUi && Array.isArray(root.floorList) && root.floorList.length) {
-          const looksRealWelcome = root.floorList.some((f) => isObj(f) && JD_WELCOME_TYPE_INCLUDE.has(f.type));
-          if (looksRealWelcome) {
-            const kept = root.floorList.filter((f) => !isObj(f) || JD_WELCOME_TYPE_INCLUDE.has(f.type));
-            if (kept.length && kept.length !== root.floorList.length) {
-              root.floorList = kept;
-              changed = true;
-            }
-          }
         }
       }
 
@@ -632,8 +656,13 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
         root.floors = kept;
       }
 
-      // (g) 通用首页 / 我的页 (personinfoBusiness / floorList / floors / others.floors)
-      if (blockAds) {
+      // (g) 通用首页 / 我的页 (personinfoBusiness / floorList / floors) —— 避开商品详情页 wareBusiness 结构
+      const isWareDetail =
+        /^wareBusiness$/i.test(fn) ||
+        (Array.isArray(root.floors) &&
+          root.floors.some((f) => isObj(f) && /^bp(?:Masterdata|MainImage|Name|Price|Addr|Details)/i.test(String(f.mId || ""))));
+
+      if (blockAds && !isWareDetail) {
         for (const holder of [root, root.data]) {
           if (!isObj(holder)) continue;
           dropKeys(holder, [
@@ -643,14 +672,9 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
             "xview",
             "xviewList",
             "bottomXview",
-            "popup",
-            "popupInfo",
-            "pullDown",
             "ruleFloat",
             "plusPromotion",
             "plus_promotion",
-            "adInfo",
-            "advert",
           ]);
           if (isObj(holder.searchBoxWords)) {
             clearSlot(holder.searchBoxWords, "words");
@@ -661,33 +685,29 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
       for (const holder of [root, root.data, root.others]) {
         if (!isObj(holder)) continue;
         if (Array.isArray(holder.floorList)) {
-          filterArray(holder, "floorList", isJdFloorAd);
+          filterArray(holder, "floorList", (fl) => isJdFloorAd(fl, false));
           for (const fl of holder.floorList) {
             if (isObj(fl) && Array.isArray(fl.subFloors)) {
-              filterArray(fl, "subFloors", isJdFloorAd);
+              filterArray(fl, "subFloors", (sub) => isJdFloorAd(sub, false));
             }
           }
         }
-        if (Array.isArray(holder.floors)) {
-          holder.floors = cleanJdPersonFloors(holder.floors);
+        if (Array.isArray(holder.floors) && !isWareDetail) {
+          const isPersonPage =
+            /^personinfoBusiness$/i.test(fn) ||
+            holder.floors.some(
+              (f) => isObj(f) && /^(?:userinfo|basefloorinfo|orderIdFloor|my_order|buyOften|bigSaleFloor|newBigSaleFloor)$/.test(String(f.mId || ""))
+            );
+          holder.floors = cleanJdPersonFloors(holder.floors, isPersonPage);
         }
       }
 
-      // (h) 京东搜索与商品推荐流
-      if (blockAds) {
+      // (h) 京东搜索与商品推荐流：仅剔除带明确京东广告标记 (isJdAd / exposalUrl / adIcon) 的条目，绝不误伤普通商品列表
+      if (blockAds && !isWareDetail) {
         for (const holder of [root, root.data, root.result, isObj(root.data) ? root.data.data : null]) {
           if (!isObj(holder)) continue;
-          for (const listKey of [
-            "wareInfo",
-            "wareList",
-            "recommendList",
-            "feedList",
-            "items",
-            "list",
-            "paragraphs",
-            "cards",
-          ]) {
-            filterArray(holder, listKey, isShoppingAdItem);
+          for (const listKey of ["wareInfo", "wareList", "recommendList", "feedList"]) {
+            filterArray(holder, listKey, isJdAdWare);
           }
         }
       }

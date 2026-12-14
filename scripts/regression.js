@@ -4386,7 +4386,7 @@ check("Delivery, Weibo, Zhihu and NetEase modules reject QUIC, block HTTPDNS, en
   assert.ok(wbRewriteSec.includes('request.header.del("if-none-match")'), "weibo Loon header.del must live in [Rewrite]");
   assert.ok(!wbScriptSec.includes("request.header.del"), "weibo Loon [Script] must not contain header.del");
   assert.ok(!/DOMAIN-SUFFIX,\s*uve\.weibo\.com,\s*REJECT/.test(loonWb), "weibo must not rule-reject uve.weibo.com so splash scripts run");
-  assert.ok(loonWb.includes("dns.weibo.cn") && loonWb.includes("39.97.128.148/32"), "weibo blocks HTTPDNS");
+  assert.ok(loonWb.includes("httpdns\\/config") && !loonWb.includes("dns.weibo.cn"), "weibo soft-disables httpdns/config without TCP-rejecting dns.weibo.cn");
 
   for (const file of ["loon/zhihu/zhihu-clean.plugin", "egern/zhihu/zhihu-clean.yaml", "shadowrocket/zhihu/zhihu-clean.sgmodule"]) {
     const txt = read(file);
@@ -4404,11 +4404,18 @@ check("Delivery, Weibo, Zhihu and NetEase modules reject QUIC, block HTTPDNS, en
 
   for (const file of ["loon/delivery/delivery-clean.plugin", "egern/delivery/delivery-clean.yaml", "shadowrocket/delivery/delivery-clean.sgmodule"]) {
     const txt = read(file);
-    assert.ok(txt.includes("dns.jd.com") && txt.includes("101.124.19.122/32"), file + " blocks JD HTTPDNS");
+    assert.ok(!txt.includes("203.107.1.0/24") && !txt.includes("101.35.204.35") && !txt.includes("dns.jd.com"), file + " must not hard-reject public/JD HTTPDNS");
+    assert.ok(!txt.includes("uniformRecommend7") && !txt.includes("dgstatic.jd.com"), file + " must not block JD product feed or static templates");
     assert.ok(txt.includes("cn-acs.m.cainiao.com") && txt.includes("consumer.fcbox.com"), file + " covers real Cainiao & Fengchao hosts");
     assert.ok(txt.includes("acs.m.goofish.com") && txt.includes("g-acs.m.goofish.com"), file + " covers Xianyu Goofish MTOP hosts");
     assert.ok(txt.includes("poplayer.template.alibaba.com") && txt.includes("amdc.m.ele.me"), file + " covers Taobao poplayer & Eleme AMDC");
     assert.ok(!/functionId=[^\n]*deliverLayer/.test(txt), file + " must not reject-dict JD deliverLayer");
+  }
+
+  for (const file of ["loon/amap/amap-clean.plugin", "egern/amap/amap-clean.yaml", "shadowrocket/amap/amap-clean.sgmodule"]) {
+    const txt = read(file);
+    assert.ok(!/hostname[^\n]*\*\.amap\.com|-\s*"\*\.amap\.com"/.test(txt), file + " must not wildcard-MITM *.amap.com SDK hosts");
+    assert.ok(txt.includes("m5.amap.com"), file + " MITMs AMap mobile gateway");
   }
 });
 
@@ -4571,6 +4578,30 @@ for (const platform of ["loon", "egern", "shadowrocket"]) {
     const jdDeliverOut = JSON.parse(run(file, jdDeliver, "https://api.m.jd.com/client.action?functionId=deliverLayer").body);
     assert.equal(jdDeliverOut.bannerInfo, undefined);
     assert.deepEqual(jdDeliverOut.floors.map((f) => f.mId), ["trackInfo"]);
+
+    // 京东商品详情页 wareBusiness (保护 images 与 bpBaitiao 楼层不误删) + welcomeHome 商品瀑布流楼层保护 + serverConfig 软关闭 HTTPDNS
+    const jdWare = JSON.stringify({
+      images: ["https://m.360buyimg.com/n1/sku1.jpg"],
+      floors: [{ mId: "bpMasterdata" }, { mId: "bpBaitiao", floorName: "白条分期" }, { mId: "bpDetails" }],
+    });
+    assert.equal(run(file, jdWare, "https://api.m.jd.com/client.action?functionId=wareBusiness").body, undefined, "wareBusiness must pass through untouched");
+
+    const jdWelcome = JSON.stringify({
+      webViewFloorList: [{ id: 1 }],
+      floorList: [
+        { type: "searchC", mId: "s" },
+        { type: "bottomXview", mId: "x" },
+        { type: "recommendFeed", mId: "feed_products" },
+        { type: "appcenter", mId: "icons" },
+      ],
+    });
+    const jdWelcomeOut = JSON.parse(run(file, jdWelcome, "https://api.m.jd.com/client.action?functionId=welcomeHome").body);
+    assert.deepEqual(jdWelcomeOut.webViewFloorList, []);
+    assert.deepEqual(jdWelcomeOut.floorList.map((f) => f.type), ["searchC", "recommendFeed", "appcenter"]);
+
+    const jdCfg = JSON.stringify({ data: { JDHttpToolKit: { httpdns: { httpdns: "1" } } } });
+    const jdCfgOut = JSON.parse(run(file, jdCfg, "https://api.m.jd.com/client.action?functionId=serverConfig").body);
+    assert.equal(jdCfgOut.data.JDHttpToolKit.httpdns.httpdns, "0");
 
     // 3. 淘宝开屏 splash.awesome.get & poplayer 弹窗
     const tbSplash = JSON.stringify({

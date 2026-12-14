@@ -49,8 +49,8 @@ http-request ^https?:\/\/.*\.amap\.com\/(?:v1\/ai_rec\/home_explore|ws\/valueadd
 
 [Script]
 # 业务数据里夹着广告位的接口，按 JSON 结构删除；结构对不上原样放行。
-amap.clean = type=http-response,pattern=^https?:\/\/.*\.amap\.com\/(?:v1\/ai_rec\/home_explore|ws\/valueadded\/alimama\/splash_screen|ws\/faas\/amap-navigation\/(?:main-page|usr-profile-fc\/homeV2)|ws\/shield\/dsp\/profile\/index\/node|ws\/shield\/search\/new_hotword|ws\/promotion-web\/resource|ws\/msgbox\/pull|ws\/message\/notice\/list|ws\/shield\/frogserver\/aocs|ws\/boss\/car\/order\/content_info|ws\/amap\/hitch\/passenger\/content_info|ws\/shield\/scene\/recommend|ws\/shield\/search_business\/process\/middleLayer\/sug|ws\/c3frontend\/af-search\/search|ws\/amc\/server\/conv\/raise_list|ws\/smartui\/near_recommend|ws\/opc\/tools\/list|ws\/shield\/search\/nearbyrec_smart),requires-body=1,max-size=4194304,timeout=12,script-path=https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/amap/js/amap_clean.js?v=20261209-1
+amap.clean = type=http-response,pattern=^https?:\/\/.*\.amap\.com\/(?:v1\/ai_rec\/home_explore|ws\/valueadded\/alimama\/splash_screen|ws\/faas\/amap-navigation\/(?:main-page|usr-profile-fc\/homeV2)|ws\/shield\/dsp\/profile\/index\/node|ws\/shield\/search\/new_hotword|ws\/promotion-web\/resource|ws\/msgbox\/pull|ws\/message\/notice\/list|ws\/shield\/frogserver\/aocs|ws\/boss\/car\/order\/content_info|ws\/amap\/hitch\/passenger\/content_info|ws\/shield\/scene\/recommend|ws\/shield\/search_business\/process\/middleLayer\/sug|ws\/c3frontend\/af-search\/search|ws\/amc\/server\/conv\/raise_list|ws\/smartui\/near_recommend|ws\/opc\/tools\/list|ws\/shield\/search\/nearbyrec_smart),requires-body=1,max-size=2097152,timeout=8,script-path=https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/amap/js/amap_clean.js?v=20261209-1
 
 [MITM]
-hostname = %APPEND% *.amap.com
+hostname = %APPEND% m5.amap.com, m5-x.amap.com, dualstack-m5.amap.com, v6-m5.amap.com, optimus-ads.amap.com, aget.amap.com
 h2 = true

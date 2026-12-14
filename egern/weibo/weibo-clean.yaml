@@ -25,43 +25,39 @@ env_schema:
 rules:
   - and:
       match:
-        - domain_suffix:
-            match: "weibo.cn"
+        - domain:
+            match: "api.weibo.cn"
+        - protocol:
+            match: quic
+      policy: REJECT
+  - and:
+      match:
+        - domain:
+            match: "m.weibo.cn"
+        - protocol:
+            match: quic
+      policy: REJECT
+  - and:
+      match:
+        - domain:
+            match: "mapi.weibo.com"
         - protocol:
             match: quic
       policy: REJECT
   - and:
       match:
         - domain_suffix:
-            match: "weibo.com"
+            match: "api.weibo.cn"
         - protocol:
             match: quic
       policy: REJECT
   - and:
       match:
         - domain_suffix:
-            match: "weibocdn.com"
+            match: "uve.weibo.com"
         - protocol:
             match: quic
       policy: REJECT
-  - and:
-      match:
-        - domain_suffix:
-            match: "sinaimg.cn"
-        - protocol:
-            match: quic
-      policy: REJECT
-  - domain:
-      match: "dns.weibo.cn"
-      policy: REJECT
-  - ip_cidr:
-      match: "39.97.128.148/32"
-      policy: REJECT
-      no_resolve: true
-  - ip_cidr:
-      match: "39.97.130.51/32"
-      policy: REJECT
-      no_resolve: true
   - domain:
       match: "aln.uve.weibo.com"
       policy: REJECT
@@ -93,25 +89,13 @@ rules:
       match: "tui.weibo.com"
       policy: REJECT
   - domain:
-      match: "dp.im.weibo.cn"
-      policy: REJECT
-  - domain:
       match: "game.weibo.cn"
       policy: REJECT
   - domain:
       match: "game.weibo.com"
       policy: REJECT
   - domain:
-      match: "gw5.push.mcp.weibo.cn"
-      policy: REJECT
-  - domain:
-      match: "gw6.push.mcp.weibo.cn"
-      policy: REJECT
-  - domain:
       match: "logmix.sina.cn"
-      policy: REJECT
-  - domain:
-      match: "pay.sc.weibo.com"
       policy: REJECT
   - domain:
       match: "promote.biz.weibo.cn"
@@ -137,7 +121,7 @@ rules:
 
 url_rewrites:
   - match: "^https?:\\/\\/[^/]*weibo\\.c(?:n|om)\\/(?:2\\/)?httpdns\\/config"
-    location: "http://reject/"
+    location: "http://reject-dict/"
   - match: "^https?:\\/\\/bootrealtime\\.uve\\.weibo\\.com\\/v\\d+\\/ad\\/realtime"
     location: "http://reject-dict/"
   - match: "^https?:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/(?:get-lbs-cell-info|sdkconfig)\\.php"
@@ -178,8 +162,9 @@ scriptings:
 mitm:
   hostnames:
     includes:
-      - "*.weibo.cn"
+      - "api.weibo.cn"
+      - "m.weibo.cn"
+      - "mapi.weibo.com"
       - "*.api.weibo.cn"
       - "*.uve.weibo.com"
-      - "*.weibo.com"
-      - "weibo.com"
+      - "card.weibo.com"

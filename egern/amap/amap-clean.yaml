@@ -108,4 +108,9 @@ scriptings:
 mitm:
   hostnames:
     includes:
-      - "*.amap.com"
+      - "m5.amap.com"
+      - "m5-x.amap.com"
+      - "dualstack-m5.amap.com"
+      - "v6-m5.amap.com"
+      - "optimus-ads.amap.com"
+      - "aget.amap.com"
