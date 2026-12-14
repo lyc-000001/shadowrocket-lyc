@@ -6,9 +6,7 @@
 #!arguments-desc=去购物与快递广告：过滤京东、淘宝、闲鱼、菜鸟裹裹、丰巢、拼多多、美团、饿了么的开屏、弹窗浮层与搜索/推荐流里的 CPC/CPM/P4P/阿里妈妈竞价广告。\n精简金融与娱乐模块：隐藏京东大促/白条/金条/Plus 推广楼层、淘宝借钱/小游戏、闲鱼省钱频道/我的页营销横幅与底部商品流、拼多多多多视频/月卡入口、菜鸟裹酱/果园/非物流消息等营销模块。
 
 [Rule]
-AND,((DOMAIN,api.m.jd.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,trade-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,acs.m.goofish.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,g-acs.m.goofish.com),(PROTOCOL,QUIC)),REJECT
@@ -80,7 +78,6 @@ DOMAIN,newton.ele.me,REJECT
 DOMAIN,trace.ele.me,REJECT
 
 [URL Rewrite]
-^https?:\/\/api\.m\.jd\.com\/(?:client\.action|api)\?.*functionId=(?:popupConfig|adStart|getAdList|home_launchConfig|searchBoxWord|xview2Config|stationPullService|jdDiscoveryRedPoint|queryMaterialAdverts|jdaPreDownload|uniformRecommend[06])\b reject-dict
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:alibaba\.advertisementservice\.getadv|alimama\.etao\.config\.query\/.+?etao_advertise|alimusic\.common\.mobileservice\.startinit|etao\.noah\.query\/.+tao_splash|film\.mtopadvertiseapi\.queryadvertise|o2o\.ad\.gateway\.get|taobao\.idle\.home\.welcome|trip\.activity\.querytmsresources|taobao\.baichuan\.smb\.get|alimama\.etao\.ad|taobao\.ad) reject-dict
 ^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.volvo\.secondfloor\.getconfig reject-dict
 ^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:taobao\.idlecommerce\.splash\.ads|taobao\.idlemtop\.splash\.ads|idle\.splash\.ads|idle\.ad\.expose|taobao\.idle\.ad\.|taobao\.idle\.user\.strategy\.list|taobao\.idlemtopsearch\.search\.shade|taobao\.idle\.local\.near\.by\.corner\.info|taobao\.idle\.playboy\.recommend)\b reject-dict
@@ -100,9 +97,9 @@ DOMAIN,trace.ele.me,REJECT
 ^https?:\/\/waimai-guide\.ele\.me\/h5\/mtop\.alsc\.waimai\.ad\. reject-dict
 
 [Script]
-shopping.amdc = type=http-request,pattern=^https?:\/\/amdc\.m\.(?:taobao|goofish)\.com\/amdc\/mobileDispatch$,timeout=5,script-path=https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/delivery/js/delivery_clean.js?v=20261214-1,argument="{"block_ads":{{{去购物与快递广告}}},"clean_ui":{{{精简金融与娱乐模块}}}}"
-shopping.clean = type=http-response,pattern=^https?:\/\/(?:api\.m\.jd\.com\/(?:client\.action|api)|(?:guide-acs|trade-acs|acs)\.m\.taobao\.com\/gw\/mtop\.|poplayer\.template\.alibaba\.com\/\w+\.json|(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.|(?:cn-acs|acs)\.m\.cainiao\.com\/gw\/mtop\.|netflow-mtop\.cainiao\.com\/gw\/mtop\.|(?:consumer|app|wx|api|m)\.fcbox\.com\/|api\.(?:pinduoduo|yangkeduo)\.com\/(?:api\/|search|v\d+\/)|(?:wmapi|apimobile|mapi|i)\.meituan\.com\/|wx\.waimai\.meituan\.com\/(?:weapp|api\/miniprogram)\/|waimai-guide\.ele\.me\/),requires-body=1,max-size=2097152,timeout=8,script-path=https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/delivery/js/delivery_clean.js?v=20261214-1,argument="{"block_ads":{{{去购物与快递广告}}},"clean_ui":{{{精简金融与娱乐模块}}}}"
+shopping.amdc = type=http-request,pattern=^https?:\/\/amdc\.m\.(?:taobao|goofish)\.com\/amdc\/mobileDispatch$,timeout=5,script-path=https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/delivery/js/delivery_clean.js?v=20261214-2,argument="{"block_ads":{{{去购物与快递广告}}},"clean_ui":{{{精简金融与娱乐模块}}}}"
+shopping.clean = type=http-response,pattern=^https?:\/\/(?:(?:guide-acs|acs)\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:wireless\.home\.|cloudvideo\.video\.query|search\.|alimama\.)|poplayer\.template\.alibaba\.com\/\w+\.json|(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.(?:taobao\.idlehome\.|taobao\.idlemtopsearch\.(?:search|item\.search\.activate)|taobao\.idle\.(?:local\.|fun\.follow\.feed\.list|item\.(?:recommend|buy\.feeds))|idle\.user\.page\.my\.adapter)|(?:cn-acs|acs)\.m\.cainiao\.com\/gw\/mtop\.cainiao\.(?:guoguo\.nbnetflow\.ads\.|nbpresentation\.|nbfriend\.message\.conversation\.list)|netflow-mtop\.cainiao\.com\/gw\/mtop\.|(?:consumer|app|wx|api|m)\.fcbox\.com\/.*\/(?:ad|ads|advert|banner|splash|popup|marketing|pickup)|api\.(?:pinduoduo|yangkeduo)\.com\/(?:api\/(?:alexa\/homepage\/hub|philo\/personal\/hub|oak\/integration\/render)|search)|(?:wmapi|apimobile|mapi|i)\.meituan\.com\/(?:api\/v\d+\/(?:poi|home|search|startpicture|loadInfo|openscreen)|group\/v\d+\/)|wx\.waimai\.meituan\.com\/(?:weapp|api\/miniprogram)\/|waimai-guide\.ele\.me\/h5\/mtop\.alsc\.),requires-body=1,max-size=2097152,timeout=8,script-path=https://raw.githubusercontent.com/lyc-000001/shadowrocket-lyc/main/shadowrocket/delivery/js/delivery_clean.js?v=20261214-2,argument="{"block_ads":{{{去购物与快递广告}}},"clean_ui":{{{精简金融与娱乐模块}}}}"
 
 [MITM]
-hostname = %APPEND% api.m.jd.com, amdc.m.taobao.com, guide-acs.m.taobao.com, trade-acs.m.taobao.com, acs.m.taobao.com, poplayer.template.alibaba.com, amdc.m.goofish.com, acs.m.goofish.com, g-acs.m.goofish.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, netflow-mtop.cainiao.com, consumer.fcbox.com, app.fcbox.com, wx.fcbox.com, api.fcbox.com, m.fcbox.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, wmapi.meituan.com, apimobile.meituan.com, mapi.meituan.com, i.meituan.com, rms.meituan.com, wx.waimai.meituan.com, portal-portm.meituan.com, sqt.meituan.com, amdc.m.ele.me, waimai-guide.ele.me
+hostname = %APPEND% amdc.m.taobao.com, guide-acs.m.taobao.com, acs.m.taobao.com, poplayer.template.alibaba.com, amdc.m.goofish.com, acs.m.goofish.com, g-acs.m.goofish.com, cn-acs.m.cainiao.com, acs.m.cainiao.com, netflow-mtop.cainiao.com, consumer.fcbox.com, app.fcbox.com, wx.fcbox.com, api.fcbox.com, m.fcbox.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, wmapi.meituan.com, apimobile.meituan.com, mapi.meituan.com, i.meituan.com, rms.meituan.com, wx.waimai.meituan.com, portal-portm.meituan.com, sqt.meituan.com, amdc.m.ele.me, waimai-guide.ele.me
 h2 = true

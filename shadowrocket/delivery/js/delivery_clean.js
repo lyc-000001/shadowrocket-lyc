@@ -267,11 +267,14 @@ if ("undefined" == typeof Uint8Array.prototype.toBase64) {
 
   const BIGINT_MARK = "__shp_bigint_";
   let hasBigInt = false;
-  const safeBody = rawJson.replace(/"(?:\\.|[^"\\])*"|(-?\d{16,})/g, (m, num) => {
-    if (!num) return m;
-    hasBigInt = true;
-    return '"' + BIGINT_MARK + num + '"';
-  });
+  // 线性非回溯正则 + 无 16 位整数时零开销跳过，避免 iOS JSC Yarr 在大 JSON 转义串上栈溢出或超时卡死
+  const safeBody = /-?\d{16,}/.test(rawJson)
+    ? rawJson.replace(/"[^"\\]*(?:\\.[^"\\]*)*"|(-?\d{16,})/g, (m, num) => {
+        if (!num) return m;
+        hasBigInt = true;
+        return '"' + BIGINT_MARK + num + '"';
+      })
+    : rawJson;
 
   let root;
   try {
