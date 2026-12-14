@@ -139,7 +139,12 @@ const NON_AD_DNS = new Set([
 
 function isAppleService(value) {
   const v = value.toLowerCase();
-  return v.endsWith(".apple.com") || v.endsWith(".mzstatic.com") || v.endsWith(".360buyimg.com");
+  return (
+    v.endsWith(".apple.com") ||
+    v.endsWith(".icloud.com") ||
+    v.endsWith(".mzstatic.com") ||
+    v.endsWith(".360buyimg.com")
+  );
 }
 
 function isNonAdDns(value) {

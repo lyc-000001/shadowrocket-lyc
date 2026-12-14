@@ -1096,7 +1096,6 @@ domain_suffix_set:
   - 'mentamob.com'
   - 'metrics.data.hicloud.com'
   - 'metrics.duolingo.com'
-  - 'metrics.icloud.com'
   - 'metrics.viqeo.tv'
   - 'metrics2.data.hicloud.com'
   - 'metrika.yandex.com'
